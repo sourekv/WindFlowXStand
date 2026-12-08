@@ -87,17 +87,17 @@ a drážky jako mřížka výfuku.
 
 | Soubor | Tisk |
 |---|---|
-| `output/base_socket.stl` | naplocho na podložku; zahloubení pro šrouby s válcovou hlavou |
-| `output/base_countersunk.stl` | totéž se záhlubníky 90° pro šrouby se zapuštěnou hlavou |
+| `output/base_socket.stl` | naplocho na podložku; válcová zahloubení pro šrouby s válcovou hlavou |
+| `output/base_countersunk.stl` | totéž s kuželovými zahloubeními 90° pro šrouby se zapuštěnou hlavou |
 | `output/arm_right.stl` | naležato na rovné vnější ploše (vrstvy po délce stojny, kapsy na matice nahoru) |
 | `output/arm_left.stl` | totéž, zrcadlově |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny tři díly na jedné podložce v orientaci pro tisk, 169 x 224 mm |
-| `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
+| `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
 
-Bez podpěr: zahloubení ve spodku základny se tisknou se dvěma vrstvami mostů
+Bez podpěr: válcová zahloubení ve spodku základny se tisknou se dvěma vrstvami mostů
 nad otvorem pro hlavu šroubu (`layer_h` nastavte na výšku vrstvy ve sliceru,
 výchozí 0,2 mm). Při tisku v OrcaSliceru nebo Bambu Studiu můžete nastavit
-`bridge_in_model = false` pro obyčejné zahloubení a místo toho zapnout ve
+`bridge_in_model = false` pro obyčejné válcové zahloubení a místo toho zapnout ve
 sliceru volbu „Bridge counterbore holes“. Otvory M3 ve stojnách leží při
 tisku vodorovně: jsou kulaté s krátkým mostem přes jednu vrstvu nahoře
 (`bridged_hole`), takže šrouby projdou bez vrtání. K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
