@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WindFlow X measuring sheet</title>
+<meta name="claude:search" content="A measuring sheet for a small fume extractor, with technical drawings that show which dimensions to take with calipers. Each lettered dimension has an input field; the matching dimension line lights up in the drawing while you type. The filled-in values build a summary you copy. Looks like an engineering datasheet: blue title strip, white sheet, line drawings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: an engineering datasheet, exact and calm.
+IDEA: a dimensioned workshop drawing you fill in at the bench.
+PICTURE: large side view of the extractor with lettered dimension lines that light up per field.
+COLOUR and TYPE: cobalt title strip, white sheet, black ink, pale blue zones; Space Grotesk + Inter.
+LAYOUT: drawing first, fields beside or under it, one copyable summary at the end.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d0f14,#e8ebf5);--mute:light-dark(#5a6070,#9aa2b8);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d1e6,#2a3352);--blue:#1240e0;--hot:light-dark(#1240e0,#7d9bff);--metal1:light-dark(#f4f5f7,#2b2f3a);--metal2:light-dark(#cfd3da,#454b5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px;margin-bottom:6px}
+.strip{background:var(--blue);color:#fff;padding:22px max(5vw,16px) 20px}
+.strip p{margin:8px 0 0;max-width:68ch;color:#dfe6ff}
+.band{padding:clamp(22px,3vw,44px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.sec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start;padding:28px 0;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0;padding-top:0}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--zone);border-radius:6px;padding:12px}
+figure svg{display:block;width:100%;height:auto;color:var(--ink)}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.lead{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.f{display:grid;grid-template-columns:34px minmax(0,1fr) 112px;gap:4px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.f .k{font:600 15px "Space Grotesk",sans-serif;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ink)}
+.f.on .k{background:var(--hot);border-color:var(--hot);color:#fff}
+.f label{font-weight:500;line-height:1.3}.f small{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:2px}
+.f .req{color:var(--blue);font-weight:600;white-space:nowrap}
+.u{position:relative}.u input{width:100%;font:16px Inter,sans-serif;padding:10px 34px 10px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:right;min-height:44px}
+.u input::-webkit-inner-spin-button,.u input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.u input{-moz-appearance:textfield;appearance:textfield}
+.u span{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;pointer-events:none}
+input:focus,button:focus-visible,select:focus{outline:3px solid var(--hot);outline-offset:1px}
+select{font:16px Inter,sans-serif;min-height:44px;padding:8px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.dim{color:var(--mute);transition:color .15s}
+.dim.on{color:var(--hot)}.dim.on line,.dim.on path{stroke-width:2.6}
+.dim text{font:600 15px "Space Grotesk",sans-serif;fill:currentColor}
+.out{background:var(--zone);border-radius:6px;padding:18px}
+pre{overflow-x:auto;margin:10px 0 0;font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{font-size:13px;color:var(--mute)}
+.count{font-weight:600}
+@media(prefers-reduced-motion:reduce){.dim{transition:none}}
+</style>
+</head>
+<body>
+<header class="strip">
+<h1>WindFlow X measuring sheet</h1>
+<p>Measure the extractor with calipers and type the numbers in millimetres. While you type, the matching dimension lights up in the drawing. Fields marked "needed" matter most; leave anything else blank if you're unsure. Copy the summary at the bottom into the chat.</p>
+</header>
+
+<main class="band">
+
+<section class="sec" id="side">
+<figure>
+<svg viewBox="0 0 690 440" role="img" aria-label="Side view of the extractor on the face with the screw hole: exhaust on the left, slanted fan face on the right pointing down, with lettered dimensions">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9z" fill="currentColor"/></marker>
+<linearGradient id="al" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal1)"/><stop offset="1" stop-color="var(--metal2)"/></linearGradient>
+</defs>
+<!-- body: model mm x4, origin (60,40), z up -->
+<polygon points="60,40 584,40 600,56 439,285 388,336 60,336" fill="url(#al)" stroke="currentColor" stroke-width="2"/>
+<line x1="148" y1="40" x2="148" y2="336" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+<g stroke="currentColor" stroke-width="1.4" opacity=".55"><line x1="66" y1="70" x2="66" y2="306"/><line x1="72" y1="70" x2="72" y2="306"/><line x1="78" y1="70" x2="78" y2="306"/></g>
+<!-- fan ring on the slanted face -->
+<polygon points="591,69 448,272 468,286 611,83" fill="#9fb4e8" stroke="currentColor" stroke-width="1.6"/>
+<!-- screw hole and usb -->
+<circle cx="104" cy="116" r="7" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<rect x="344" y="281" width="24" height="12" rx="5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<text x="250" y="190" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">side face with the screw hole</text>
+<text x="112" y="250" font-size="13" fill="currentColor" opacity=".6" text-anchor="middle" transform="rotate(-90 112 250)">exhaust cap</text>
+<text x="640" y="250" font-size="13" fill="currentColor" opacity=".6">fan</text>
+
+<g class="dim" data-d="body_len"><line x1="60" y1="16" x2="600" y2="16" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="60" y1="8" x2="60" y2="38" stroke="currentColor"/><line x1="600" y1="8" x2="600" y2="54" stroke="currentColor"/><text x="330" y="11" text-anchor="middle">A</text></g>
+<g class="dim" data-d="body_w"><line x1="40" y1="40" x2="40" y2="336" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="22" y="194" text-anchor="middle">B</text></g>
+<g class="dim" data-d="hole_back"><line x1="60" y1="96" x2="104" y2="96" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="104" y1="90" x2="104" y2="108" stroke="currentColor"/><text x="82" y="88" text-anchor="middle">C</text></g>
+<g class="dim" data-d="hole_top"><line x1="126" y1="40" x2="126" y2="116" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="112" y1="116" x2="132" y2="116" stroke="currentColor"/><text x="140" y="84">D</text></g>
+<g class="dim" data-d="cap_len"><line x1="60" y1="356" x2="148" y2="356" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="148" y1="338" x2="148" y2="362" stroke="currentColor"/><text x="104" y="374" text-anchor="middle">E</text></g>
+<g class="dim" data-d="bottom_len"><line x1="60" y1="392" x2="388" y2="392" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="388" y1="338" x2="388" y2="398" stroke="currentColor"/><text x="224" y="410" text-anchor="middle">F</text></g>
+<g class="dim" data-d="fan_face"><line x1="627" y1="75" x2="466" y2="304" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="600" y1="56" x2="634" y2="80" stroke="currentColor"/><line x1="439" y1="285" x2="473" y2="309" stroke="currentColor"/><text x="560" y="214">G</text></g>
+<g class="dim" data-d="usb_x"><line x1="60" y1="426" x2="356" y2="426" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="356" y1="296" x2="356" y2="432" stroke="currentColor"/><text x="300" y="420" text-anchor="middle">H</text></g>
+<g class="dim" data-d="usb_z"><line x1="330" y1="287" x2="330" y2="336" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="318" y="318" text-anchor="end">J</text></g>
+</svg>
+<figcaption>Side view, looking at the face with the screw hole. Hold the extractor with the fan pointing down and forward, as it will hang. H and J locate the USB-C port on the right-hand face (seen from the front); measure it on that face.</figcaption>
+</figure>
+<div>
+<h2>Side view</h2>
+<p class="lead">Measure everything to the centre of the hole and of the port.</p>
+<div id="f-side"></div>
+</div>
+</section>
+
+<section class="sec" id="end">
+<figure>
+<svg viewBox="0 0 420 330" role="img" aria-label="End view from the exhaust side: the distance between the two screw faces and the edge chamfer">
+<polygon points="130,60 274,60 292,78 292,264 274,282 130,282 112,264 112,78" fill="url(#al)" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="1.4" opacity=".55"><line x1="134" y1="96" x2="270" y2="96"/><line x1="134" y1="114" x2="270" y2="114"/><line x1="134" y1="132" x2="270" y2="132"/><line x1="134" y1="150" x2="270" y2="150"/></g>
+<text x="202" y="215" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">exhaust grille</text>
+<g fill="currentColor" font-size="13" opacity=".7"><text x="98" y="175" text-anchor="end">screw</text><text x="98" y="191" text-anchor="end">face</text><text x="306" y="175">screw</text><text x="306" y="191">face</text></g>
+<g class="dim" data-d="body_t"><line x1="112" y1="34" x2="292" y2="34" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="112" y1="26" x2="112" y2="76" stroke="currentColor"/><line x1="292" y1="26" x2="292" y2="76" stroke="currentColor"/><text x="202" y="26" text-anchor="middle">K</text></g>
+<g class="dim" data-d="chamfer"><line x1="274" y1="300" x2="292" y2="300" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="274" y1="284" x2="274" y2="306" stroke="currentColor"/><line x1="292" y1="266" x2="292" y2="306" stroke="currentColor"/><text x="310" y="306">L</text></g>
+</svg>
+<figcaption>End view from the exhaust. K is the most important number of all: the arms clamp against these two faces.</figcaption>
+</figure>
+<div>
+<h2>Width between the screw faces</h2>
+<p class="lead">Close the calipers across the body at the screw holes, square to the faces. Measure to 0.1 mm.</p>
+<div id="f-end"></div>
+</div>
+</section>
+
+<section class="sec" id="fan">
+<figure>
+<svg viewBox="0 0 420 260" role="img" aria-label="Fan ring seen face-on with its outer diameter, and in profile with how far it sticks out">
+<circle cx="130" cy="130" r="92" fill="#9fb4e8" stroke="currentColor" stroke-width="2"/>
+<circle cx="130" cy="130" r="78" fill="var(--bg)" stroke="currentColor" stroke-width="1.4"/>
+<circle cx="130" cy="130" r="18" fill="url(#al)" stroke="currentColor" stroke-width="1.4"/>
+<g stroke="currentColor" stroke-width="1.2" opacity=".6"><path d="M130 112 Q160 70 190 90"/><path d="M148 130 Q190 160 170 190"/><path d="M130 148 Q100 190 70 170"/><path d="M112 130 Q70 100 90 70"/></g>
+<rect x="300" y="60" width="60" height="140" fill="url(#al)" stroke="currentColor" stroke-width="2"/>
+<rect x="282" y="76" width="18" height="108" fill="#9fb4e8" stroke="currentColor" stroke-width="2"/>
+<text x="330" y="226" text-anchor="middle" font-size="13" fill="currentColor" opacity=".6">profile</text>
+<g class="dim" data-d="fan_d"><line x1="38" y1="236" x2="222" y2="236" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="38" y1="130" x2="38" y2="244" stroke="currentColor"/><line x1="222" y1="130" x2="222" y2="244" stroke="currentColor"/><text x="130" y="256" text-anchor="middle">M</text></g>
+<g class="dim" data-d="fan_len"><line x1="282" y1="40" x2="300" y2="40" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="282" y1="34" x2="282" y2="74" stroke="currentColor"/><line x1="300" y1="34" x2="300" y2="58" stroke="currentColor"/><text x="291" y="28" text-anchor="middle">N</text></g>
+</svg>
+<figcaption>The fan ring: face-on and in profile.</figcaption>
+</figure>
+<div>
+<h2>Fan ring</h2>
+<p class="lead">Rough values are fine here; they only make the preview match.</p>
+<div id="f-fan"></div>
+</div>
+</section>
+
+<section class="sec" id="screw">
+<figure>
+<svg viewBox="0 0 420 220" role="img" aria-label="Knurled thumb screw with thread diameter, thread length and head diameter">
+<rect x="40" y="50" width="34" height="120" rx="4" fill="url(#al)" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="1" opacity=".55"><line x1="46" y1="50" x2="46" y2="170"/><line x1="52" y1="50" x2="52" y2="170"/><line x1="58" y1="50" x2="58" y2="170"/><line x1="64" y1="50" x2="64" y2="170"/><line x1="70" y1="50" x2="70" y2="170"/></g>
+<rect x="74" y="88" width="260" height="44" fill="url(#al)" stroke="currentColor" stroke-width="2"/>
+<g stroke="currentColor" stroke-width="1.2" opacity=".55"><path d="M90 88 l8 44 M106 88 l8 44 M122 88 l8 44 M138 88 l8 44 M154 88 l8 44 M170 88 l8 44 M186 88 l8 44 M202 88 l8 44 M218 88 l8 44 M234 88 l8 44 M250 88 l8 44 M266 88 l8 44 M282 88 l8 44 M298 88 l8 44 M314 88 l8 44"/></g>
+<g class="dim" data-d="screw_d"><line x1="356" y1="88" x2="356" y2="132" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="334" y1="88" x2="364" y2="88" stroke="currentColor"/><line x1="334" y1="132" x2="364" y2="132" stroke="currentColor"/><text x="372" y="116">P</text></g>
+<g class="dim" data-d="screw_len"><line x1="74" y1="192" x2="334" y2="192" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="74" y1="172" x2="74" y2="200" stroke="currentColor"/><line x1="334" y1="134" x2="334" y2="200" stroke="currentColor"/><text x="204" y="186" text-anchor="middle">Q</text></g>
+<g class="dim" data-d="head_d"><line x1="20" y1="50" x2="20" y2="170" stroke="currentColor" stroke-width="1.6" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="20" y="40" text-anchor="middle">R</text></g>
+</svg>
+<figcaption>One of the two included thumb screws. Q is the thread only, without the head.</figcaption>
+</figure>
+<div>
+<h2>Thumb screws and holes</h2>
+<p class="lead">These set the hole size and the arm thickness.</p>
+<div id="f-screw"></div>
+</div>
+</section>
+
+<section class="sec" id="result" style="grid-template-columns:minmax(0,1fr)">
+<div class="out">
+<div class="row" style="justify-content:space-between">
+<h2>Summary to copy</h2>
+<span class="note"><span class="count" id="cnt">0</span> of <span id="tot">0</span> filled in</span>
+</div>
+<pre id="sum"></pre>
+<div class="row" style="margin-top:14px">
+<button type="button" id="copy">Copy summary</button>
+<button type="button" class="ghost" id="clear">Clear all</button>
+<span class="note" id="msg" aria-live="polite"></span>
+</div>
+<p class="note" style="margin:12px 0 0">Your entries are kept in this browser, so you can measure in several sittings.</p>
+</div>
+</section>
+
+</main>
+
+<script>
+{
+const F = {
+  side: [
+    ["body_len","A","Length along the top edge","From the exhaust end to the front edge above the fan, fan ring excluded.",1],
+    ["body_w","B","Height at the back","Top to bottom across the side face, near the exhaust.",1],
+    ["hole_back","C","Screw hole from the exhaust end","Back edge to the centre of the hole.",1],
+    ["hole_top","D","Screw hole from the top edge","Top edge to the centre of the hole (fan pointing down).",1],
+    ["cap_len","E","Exhaust cap length","Back edge to the seam of the cap.",0],
+    ["bottom_len","F","Flat bottom length","Back edge along the bottom to where it starts to rise toward the fan.",0],
+    ["fan_face","G","Slanted fan face length","Along the slanted face, from the top front edge to its lower edge.",0],
+    ["usb_x","H","USB-C from the exhaust end","On the right-hand face: back edge to the centre of the port.",1],
+    ["usb_z","J","USB-C from the bottom edge","Bottom edge to the centre of the port.",1]
+  ],
+  end: [
+    ["body_t","K","Width between the screw faces","Across the body at the holes. 0.1 mm precision.",1,"0.1"],
+    ["chamfer","L","Edge chamfer","Width of the bevel on the long edges.",0]
+  ],
+  fan: [
+    ["fan_d","M","Fan ring outer diameter","Across the outside of the ring.",0],
+    ["fan_len","N","Ring protrusion","How far the ring sticks out of the slanted face.",0]
+  ],
+  screw: [
+    ["screw_d","P","Thread outer diameter","About 4, 5 or 6 mm (M4 / M5 / M6).",1,"0.1"],
+    ["screw_len","Q","Thread length","Under the head to the tip.",1],
+    ["head_d","R","Knurled head diameter","Across the knurling.",0],
+    ["hole_depth","S","Hole depth in the extractor","Screw it in by hand until it stops; measure the thread still showing and subtract from Q. Or measure the depth directly.",1],
+    ["weight","T","Weight of the extractor","Kitchen scale, in grams.",0,"1","g"]
+  ]
+};
+const ALL = Object.values(F).flat();
+const KEY = "windflow-measure-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const row = ([id,k,l,h,req,step,unit]) => `<div class="f" data-d="${id}">
+  <span class="k">${k}</span>
+  <label for="i-${id}">${l} ${req ? '<span class="req">needed</span>' : ''}<small>${h}</small></label>
+  <div class="u"><input id="i-${id}" data-d="${id}" type="number" inputmode="decimal" min="0" step="${step||'0.5'}" value="${esc(saved[id] ?? '')}"><span>${unit||'mm'}</span></div>
+</div>`;
+for (const [sec, list] of Object.entries(F)) document.getElementById("f-" + sec).innerHTML = list.map(row).join("");
+
+// yes / no question in the screw section
+document.getElementById("f-screw").insertAdjacentHTML("beforeend", `<div class="f" data-d="opposite">
+  <span class="k">U</span>
+  <label for="i-opposite">Holes on both sides, directly opposite? <span class="req">needed</span><small>The two screws must form one straight tilt axis.</small></label>
+  <select id="i-opposite" data-d="opposite"><option value="">-</option><option>yes</option><option>no</option><option>not sure</option></select>
+</div>`);
+const sel = document.getElementById("i-opposite");
+sel.value = saved.opposite || "";
+
+const sum = document.getElementById("sum");
+const total = ALL.length + 1;
+document.getElementById("tot").textContent = total;
+
+function update() {
+  const v = {};
+  for (const [id] of ALL) v[id] = document.getElementById("i-" + id).value.trim();
+  v.opposite = sel.value;
+  try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+  const lines = ["WindFlow X measurements (mm)"];
+  for (const [id,k,l,,,, unit] of ALL)
+    lines.push(`${k}  ${id.padEnd(11)} = ${v[id] ? v[id] + " " + (unit||"mm") : "-"}   (${l})`);
+  lines.push(`U  holes_opposite = ${v.opposite || "-"}`);
+  sum.textContent = lines.join("\n");
+  document.getElementById("cnt").textContent = Object.values(v).filter(x => x).length;
+}
+
+function light(id, on) {
+  document.querySelectorAll(`.dim[data-d="${id}"], .f[data-d="${id}"]`).forEach(e => e.classList.toggle("on", on));
+}
+document.addEventListener("focusin", e => { const d = e.target.dataset && e.target.dataset.d; if (d) light(d, true); });
+document.addEventListener("focusout", e => { const d = e.target.dataset && e.target.dataset.d; if (d) light(d, false); });
+document.addEventListener("input", update);
+document.addEventListener("change", update);
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const msg = document.getElementById("msg");
+  try { await navigator.clipboard.writeText(sum.textContent); msg.textContent = "Copied. Paste it into the chat."; }
+  catch (e) {
+    const r = document.createRange(); r.selectNodeContents(sum);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    msg.textContent = "Selected. Press Ctrl+C to copy.";
+  }
+});
+let armed = false;
+document.getElementById("clear").addEventListener("click", e => {
+  if (!armed) { armed = true; e.target.textContent = "Click again to clear"; setTimeout(() => { armed = false; e.target.textContent = "Clear all"; }, 3000); return; }
+  armed = false; e.target.textContent = "Clear all";
+  for (const [id] of ALL) document.getElementById("i-" + id).value = "";
+  sel.value = "";
+  update();
+});
+update();
+}
+</script>
+</body>
+</html>

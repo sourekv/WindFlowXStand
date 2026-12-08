@@ -1,0 +1,3 @@
+[submodule "OpenscadPrintLib"]
+	path = OpenscadPrintLib
+	url = https://github.com/sourekv/OpenscadPrintLib.git

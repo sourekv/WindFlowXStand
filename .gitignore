@@ -1,0 +1,9 @@
+# OpenSCAD backups and editor files
+*.bak
+*~
+# local settings
+.claude/settings.local.json
+.env
+# slicer project files and exports
+*.3mf
+*.gcode
