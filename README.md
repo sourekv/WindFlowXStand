@@ -50,7 +50,8 @@ optionally 4 stick-on rubber feet (10 mm).
   `part` (assembly / print_all / base / arm_right / arm_left / arms), `show_device`,
   `show_hardware`, `head_type`, `tilt`.
 - Requires the library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
-  attached with `use <OpenscadPrintLib/holes.scad>`: clone it next to this
+  attached with `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
+  bridged_hole): clone it next to this
   project (`..\OpenscadPrintLib`) and link it into the OpenSCAD user library
   folder as `Documents\OpenSCAD\libraries\OpenscadPrintLib` (see its README).
 - `render.ps1` – renders the STLs and preview images into `output/`.
@@ -118,7 +119,8 @@ matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm).
   `part` (sestava / všechny tištěné díly / základna / pravá a levá stojna / obě stojny), `show_device`,
   `show_hardware`, `head_type`, `tilt`.
 - Potřebuje knihovnu [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
-  připojenou přes `use <OpenscadPrintLib/holes.scad>`: naklonujte ji vedle
+  připojenou přes `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
+  bridged_hole): naklonujte ji vedle
   tohoto projektu (`..\OpenscadPrintLib`) a propojte do složky knihoven
   OpenSCADu jako `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib` (viz její README).
 - `render.ps1` – vytvoří STL a náhledy do `output/`.

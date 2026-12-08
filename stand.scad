@@ -12,7 +12,9 @@
 // Origin = pivot axis (centre between the screws).
 //
 // Shared library in the OpenSCAD user library folder (Documents/OpenSCAD/libraries)
-use <OpenscadPrintLib/holes.scad>
+use <OpenscadPrintLib/holes/counterbore.scad>   // base: socket head counterbores
+use <OpenscadPrintLib/holes/countersink.scad>   // base: countersunk variant
+use <OpenscadPrintLib/holes/bridged_hole.scad>  // arms: horizontal M3 holes
 
 /* [View] */
 // what to show: the assembly, or a part in its print position
