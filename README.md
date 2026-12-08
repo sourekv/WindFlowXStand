@@ -49,11 +49,10 @@ optionally 4 stick-on rubber feet (10 mm).
 - `stand.scad` – parametric model (OpenSCAD 2021.01). In the Customizer:
   `part` (assembly / print_all / base / arm_right / arm_left / arms), `show_device`,
   `show_hardware`, `head_type`, `tilt`.
-- `OpenscadPrintLib/` – the library OpenscadPrintLib as a git submodule,
-  attached with `use <OpenscadPrintLib/holes.scad>` (OpenSCAD finds it next to
-  `stand.scad` first). Clone with `git clone --recurse-submodules`, or run
-  `git submodule update --init` after a plain clone; newer library version:
-  `git submodule update --remote`.
+- Requires the library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
+  attached with `use <OpenscadPrintLib/holes.scad>`: clone it next to this
+  project (`..\OpenscadPrintLib`) and link it into the OpenSCAD user library
+  folder as `Documents\OpenSCAD\libraries\OpenscadPrintLib` (see its README).
 - `render.ps1` – renders the STLs and preview images into `output/`.
 - `questionnaire/index.html` – measuring sheet with drawings.
 
@@ -118,11 +117,10 @@ matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm).
 - `stand.scad` – parametrický model (OpenSCAD 2021.01). V Customizeru:
   `part` (sestava / všechny tištěné díly / základna / pravá a levá stojna / obě stojny), `show_device`,
   `show_hardware`, `head_type`, `tilt`.
-- `OpenscadPrintLib/` – knihovna OpenscadPrintLib jako git submodule,
-  připojená přes `use <OpenscadPrintLib/holes.scad>` (OpenSCAD ji najde
-  nejdřív vedle `stand.scad`). Klonujte s `git clone --recurse-submodules`,
-  po obyčejném klonu spusťte `git submodule update --init`; novější verze
-  knihovny: `git submodule update --remote`.
+- Potřebuje knihovnu [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
+  připojenou přes `use <OpenscadPrintLib/holes.scad>`: naklonujte ji vedle
+  tohoto projektu (`..\OpenscadPrintLib`) a propojte do složky knihoven
+  OpenSCADu jako `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib` (viz její README).
 - `render.ps1` – vytvoří STL a náhledy do `output/`.
 - `questionnaire/index.html` – měřicí list s výkresy.
 
