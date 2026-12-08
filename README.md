@@ -1,10 +1,10 @@
-# FumeExtractorStand
+# WindFlowXStand
 
 [English](#english) | [Česky](#česky)
 
 ## English
 
-3D-printed desk stand for the Master Mechanic WindFlow X fume extractor.
+3D-printed desk stand for the MECHANIC WindFlow X fume extractor.
 
 The extractor hangs between two arms on its two included knurled thumb screws,
 which go through the arms into the threaded holes on its side faces. The screws
@@ -72,7 +72,7 @@ Then re-render and check the clearance at ±30° tilt and the tipping stability.
 
 ## Česky
 
-Stojánek na stůl pro odsávačku Master Mechanic WindFlow X, tisk na 3D tiskárně.
+Stojánek na stůl pro odsávačku MECHANIC WindFlow X, tisk na 3D tiskárně.
 
 Odsávačka visí mezi dvěma stojnami na dvou přiložených rýhovaných šroubech,
 které procházejí stojnami do závitových otvorů na jejích bocích. Šrouby jsou

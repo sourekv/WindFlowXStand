@@ -1,4 +1,4 @@
-// FumeExtractorStand - desk stand for Master Mechanic WindFlow X
+// WindFlowXStand - desk stand for MECHANIC WindFlow X
 //
 // The extractor hangs between two arms on its two included knurled thumb
 // screws, which go through the arms into the threaded holes on its side faces.
