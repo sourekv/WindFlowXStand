@@ -15,6 +15,8 @@
 use <OpenscadPrintLib/holes/counterbore.scad>   // base: socket head counterbores
 use <OpenscadPrintLib/holes/countersink.scad>   // base: countersunk variant
 use <OpenscadPrintLib/holes/bridged_hole.scad>  // arms: horizontal M3 holes
+use <OpenscadPrintLib/chamfers/extrude.scad>   // chamfered_extrude: arms, base
+use <OpenscadPrintLib/chamfers/rect.scad>      // chamfered_rect: base outline, extractor
 
 /* [View] */
 // what to show: the assembly, or a part in its print position
@@ -120,22 +122,6 @@ arm_bot  = base_top - socket_d;                  // bottom of the arm feet
 foot_y0  = inner/2 - foot_flange;                // right arm foot spans y = foot_y0 .. inner/2 + arm_t
 bolt_y   = (foot_y0 + inner/2 + arm_t) / 2;      // bolts in the middle of the foot
 
-// polygon with cut corners (octagon-like rectangle)
-module cut_rect(x0, x1, y0, y1, c) {
-    polygon([[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c],
-             [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]]);
-}
-
-// extrude a convex 2D shape with 45-degree chamfers on both faces
-module chamfered_extrude(h, c, c_bottom = -1) {
-    cb = c_bottom < 0 ? c : c_bottom;
-    hull() {
-        translate([0, 0, cb]) linear_extrude(height = h - cb - c) children();
-        linear_extrude(height = h) offset(delta = -max(c, cb)) children();
-        if (cb == 0) linear_extrude(height = eps) children();
-    }
-}
-
 // ---------- arm (side view in X-Z, extruded along Y) ----------
 module arm_2d() {
     polygon([
@@ -199,7 +185,7 @@ module arm(s) { if (s > 0) arm_r(); else mirror([0, 1, 0]) arm_r(); }
 
 // ---------- base ----------
 module base_2d(inset = 0) {
-    offset(delta = -inset) cut_rect(-base_back, base_front, -base_w/2, base_w/2, base_cut);
+    offset(delta = -inset) translate([-base_back, -base_w/2]) chamfered_rect([base_back + base_front, base_w], base_cut);
 }
 
 // rubber pad centres: inset "a" from both straight edges so that the distance to
@@ -301,7 +287,7 @@ module extractor() {
                 rotate([90, 0, 0]) translate([0, 0, -body_t]) linear_extrude(height = body_t)
                     extractor_outline();
                 rotate([90, 0, 90]) linear_extrude(height = body_len)
-                    cut_rect(0, body_t, 0, body_w, c);
+                    chamfered_rect([body_t, body_w], c);
             }
             // exhaust grille in the back face
             n = floor((body_w - 2*c - 6) / fin_pitch);
