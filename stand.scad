@@ -11,7 +11,7 @@
 // Coordinates: X forward (fan direction), Y across, Z up.
 // Origin = pivot axis (centre between the screws).
 //
-// Shared library in the OpenSCAD user library folder (Documents/OpenSCAD/libraries)
+// Shared library OpenscadPrintLib, found through OPENSCADPATH (see README)
 use <OpenscadPrintLib/holes/counterbore.scad>   // base: socket head counterbores
 use <OpenscadPrintLib/holes/countersink.scad>   // base: countersunk variant
 use <OpenscadPrintLib/holes/bridged_hole.scad>  // arms: horizontal M3 holes

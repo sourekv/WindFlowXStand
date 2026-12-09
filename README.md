@@ -52,8 +52,8 @@ optionally 4 stick-on rubber feet (10 mm).
 - Requires the library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
   attached with `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
   bridged_hole): clone it next to this
-  project (`..\OpenscadPrintLib`) and link it into the OpenSCAD user library
-  folder as `Documents\OpenSCAD\libraries\OpenscadPrintLib` (see its README).
+  project (`..\OpenscadPrintLib`) and add the folder that holds it to `OPENSCADPATH`
+  (see its README).
 - `render.ps1` – renders the STLs and preview images into `output/`.
 - `questionnaire/index.html` – measuring sheet with drawings.
 
@@ -121,8 +121,8 @@ matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm).
 - Potřebuje knihovnu [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
   připojenou přes `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
   bridged_hole): naklonujte ji vedle
-  tohoto projektu (`..\OpenscadPrintLib`) a propojte do složky knihoven
-  OpenSCADu jako `Dokumenty\OpenSCAD\libraries\OpenscadPrintLib` (viz její README).
+  tohoto projektu (`..\OpenscadPrintLib`) a složku, ve které leží, přidejte do
+  `OPENSCADPATH` (viz její README).
 - `render.ps1` – vytvoří STL a náhledy do `output/`.
 - `questionnaire/index.html` – měřicí list s výkresy.
 
