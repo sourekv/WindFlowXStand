@@ -15,6 +15,7 @@
 use <OpenscadPrintLib/holes/counterbore.scad>   // base: socket head counterbores
 use <OpenscadPrintLib/holes/countersink.scad>   // base: countersunk variant
 use <OpenscadPrintLib/holes/bridged_hole.scad>  // arms: horizontal M3 holes
+use <OpenscadPrintLib/holes/nut_pockets.scad>   // arms: square nut pockets with bolt holes
 use <OpenscadPrintLib/chamfers/extrude.scad>   // chamfered_extrude: arms, base
 use <OpenscadPrintLib/chamfers/rect.scad>      // chamfered_rect: base outline, extractor
 
@@ -170,14 +171,17 @@ module arm_r() {
         rotate([90, 0, 0]) cylinder(d = screw_d, h = outer + 20, center = true);
         for (y = [inner/2 - ring_h, inner/2 + arm_t]) translate([0, y, 0]) rotate([90, 0, 0])
             cylinder(d1 = screw_d + 2.4, d2 = screw_d - 0.1, h = 2.4, center = true);
-        // M3 bolt holes and square nut pockets (open toward the inside)
-        for (x = bolt_x) {
-            // horizontal when printed: one-layer bridge toward -Y (= up in arm_print)
-            translate([x, bolt_y, arm_bot - 1]) rotate([0, 0, 90]) rotate([0, -90, 0])
-                bridged_hole(m3_d, bolt_depth + 1, layer_h, center = false);
-            translate([x - nut_s/2, foot_y0 - 1, arm_bot + nut_z - nut_t/2])
-                cube([nut_s, bolt_y - foot_y0 + nut_s/2 + 1, nut_t]);
-        }
+        // M3 bolt holes and square nut pockets (open toward the inside):
+        // library nut_pocket "standing" (its bolt along X, slot toward +Z)
+        // turned so the bolt runs along +Z and the slot opens toward -Y
+        // (= up in arm_print); the bolt hole is centred on the nut and long
+        // enough to reach 1 mm below the arm bottom and bolt_depth above it
+        for (x = bolt_x)
+            translate([x, bolt_y, arm_bot + nut_z])
+                multmatrix([[0, -1, 0, 0], [0, 0, -1, 0], [1, 0, 0, 0], [0, 0, 0, 1]])
+                    nut_pocket("square", s = nut_s, t = nut_t, open_len = bolt_y - foot_y0 + 1,
+                               d = m3_d, l = 2 * max(nut_z + 1, bolt_depth - nut_z), layer_h = layer_h,
+                               orient = "standing");
     }
 }
 
