@@ -10,6 +10,12 @@ function Invoke-Scad([string[]]$a) {
     if ($LASTEXITCODE -ne 0 -or $log -match "ERROR|WARNING") { Write-Host $log }
 }
 
+# library version the outputs were made from; compare with: git -C ..\OpenscadPrintLib log <commit>..HEAD -- holes chamfers
+$lib = Join-Path $PSScriptRoot "..\OpenscadPrintLib"
+$libCommit = git -C $lib rev-parse HEAD
+$libDirty = if (git -C $lib status --porcelain -- holes chamfers fillets) { " (uncommitted changes)" } else { "" }
+Set-Content (Join-Path $out "library_version.txt") "OpenscadPrintLib $libCommit$libDirty"
+
 foreach ($pt in "arm_right", "arm_left") { Invoke-Scad @("-o", (Join-Path $out "$pt.stl"), "-D", "part=`"$pt`"", $src) }
 foreach ($h in "socket", "countersunk") {
     Invoke-Scad @("-o", (Join-Path $out "base_$h.stl"), "-D", 'part="base"', "-D", "head_type=`"$h`"", $src)
