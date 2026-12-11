@@ -72,7 +72,7 @@ sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to f
 // back: flexible tongue with the pin that snaps into the extractor hole
 tongue_w   = 16;       // tongue width around the pin
 slot_w     = 1.2;      // slots on both sides of the tongue, open at the exhaust end
-tongue_len = 37;       // tongue length from the exhaust end (longer = softer; keep below sl_len)
+tongue_len = 20;       // tongue length from the exhaust end (longer = softer; keep below sl_len)
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
 // front: nut boss = tilt pivot
