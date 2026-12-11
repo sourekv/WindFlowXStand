@@ -81,8 +81,7 @@ foot_flange = 6;       // the arm foot thickens inward to hold the nuts
 flange_h   = 14;       // full-thickness height of the foot, then a 45-degree taper
 bolt_x     = [-44, -4];  // bolt positions along the foot (from the pivot)
 m3_d       = 3.4;      // M3 clearance hole
-nut_s      = 5.8;      // M3 square nut DIN 562 (5.5 x 1.8) + clearance
-nut_t      = 2.2;
+nut_size   = "M3";     // square nut DIN 562 in the arm feet (library nut_dims: pocket 5.8 x 2.2, hole 3.4)
 nut_z      = 4.5;      // nut centre above the arm bottom
 bolt_depth = 10;       // M3 hole depth into the arm
 // bolt head: socket = cylinder head M3x12 (ISO 4762) in a counterbore,
@@ -181,8 +180,8 @@ module arm_r() {
         for (x = bolt_x)
             translate([x, bolt_y, arm_bot + nut_z])
                 multmatrix([[0, -1, 0, 0], [0, 0, -1, 0], [1, 0, 0, 0], [0, 0, 0, 1]])
-                    nut_pocket("square", s = nut_s, t = nut_t, open_len = bolt_y - foot_y0 + 1,
-                               d = m3_d, l = 2 * max(nut_z + 1, bolt_depth - nut_z), layer_h = layer_h,
+                    nut_pocket("square", nut_size, open_len = bolt_y - foot_y0 + 1,
+                               l = 2 * max(nut_z + 1, bolt_depth - nut_z), layer_h = layer_h,
                                orient = "standing");
     }
 }
