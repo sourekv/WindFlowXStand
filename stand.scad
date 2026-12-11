@@ -54,7 +54,7 @@ usb_plug   = [12.5, 26, 6.5];  // plug overmold: along body, sticking out, heigh
 usb_drop   = 30;       // cable hanging down from the plug (preview)
 /* [Screws] */
 // ---------- screws ----------
-screw_d    = 5.4;      // clearance for the thumb screws (M5 = 5.4)
+screw_d    = 4.5;      // clearance for the thumb screws M4 x 16 (ISO 273 medium: 4.5)
 head_d     = 14;       // knurled head diameter
 side_gap   = 0.4;      // gap between contact ring and extractor face, each side
 
@@ -64,7 +64,7 @@ ch         = 1.5;      // edge chamfer of all parts (the extractor has soft cham
 
 // ---------- arms ----------
 pivot_h    = 100;      // pivot height above the desk
-arm_t      = 6;        // arm thickness (keep < thread length - 4)
+arm_t      = 6;        // arm thickness (thread 16 - arm_t - ring_h - side_gap = 8.6 mm in the extractor)
 tip_w      = 26;       // arm width around the screw
 tip_cut    = 7;        // cut corners at the arm tip
 knee       = 30;       // straight upper part below the pivot, then the arm flares
