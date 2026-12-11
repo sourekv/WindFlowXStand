@@ -26,7 +26,7 @@ flat faces, 45° chamfers, cut corners, an octagonal base and grille-like groove
 | `output/base_countersunk.stl` | the same with 90° countersinks for countersunk bolts |
 | `output/arm_right.stl` | lying on its flat outer face (layers run along the arm, nut pockets open upward) |
 | `output/arm_left.stl` | the same, mirrored |
-| `output/sleeve.stl` | standing on the exhaust end (walls vertical, diamond nut pockets, pins with 45° cones); PETG flexes better than PLA |
+| `output/sleeve.stl` | standing on the exhaust end (walls vertical, diamond nut pockets, pins with 45° cones); print in PETG, the tongues have to flex |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 254 x 242 mm (fits a 256 mm bed) |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | the same with plain counterbores, for OrcaSlicer / Bambu Studio with "Bridge counterbore holes" turned on |
 
@@ -112,7 +112,7 @@ a drážky jako mřížka výfuku.
 | `output/base_countersunk.stl` | totéž s kuželovými zahloubeními 90° pro šrouby se zapuštěnou hlavou |
 | `output/arm_right.stl` | naležato na rovné vnější ploše (vrstvy po délce stojny, kapsy na matice nahoru) |
 | `output/arm_left.stl` | totéž, zrcadlově |
-| `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, kapsy na matice ve tvaru kosočtverce, výstupky s kužely 45°); PETG pruží lépe než PLA |
+| `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, kapsy na matice ve tvaru kosočtverce, výstupky s kužely 45°); tisknout z PETG, jazýčky musí pružit |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 254 x 242 mm (vejde se na podložku 256 mm) |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
 
