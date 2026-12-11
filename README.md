@@ -79,7 +79,7 @@ measure and fill in (Extractor and Screws sections of `stand.scad`):
 - `body_t` – distance between the side faces with the screw holes (0.1 mm)
 - `hole_back`, `hole_off`, `hole_d` – blind hole position (from the exhaust end, from the middle) and diameter
 - holes on both sides directly opposite each other?
-- `sl_len`, `piv_x`, `piv_off` – the sleeve must end before the USB-C port and the buttons; the pivot (nut bosses) sits on the sleeve
+- `sl_len`, `tongue_len`, `piv_x`, `piv_off` – the sleeve must end before the USB-C port and the buttons; the pivot (nut bosses) sits on the sleeve
 - thumb screws: M4 x 16 (known), head diameter (`head_d`)
 - `body_len`, `body_w`, `fan_angle`, `fan_face`, `fan_d`, `fan_len`
 - USB-C port on the right side face: `usb_x`, `usb_z` (then run the plug collision check: `part="usbcheck"` must render empty)
@@ -163,7 +163,7 @@ doplnit (oddíly Extractor a Screws ve `stand.scad`):
 - `body_t` – vzdálenost bočních ploch s otvory pro šrouby (na 0,1 mm)
 - `hole_back`, `hole_off`, `hole_d` – poloha slepého otvoru (od výfuku, od středu) a jeho průměr
 - jsou otvory na obou bocích přesně proti sobě?
-- `sl_len`, `piv_x`, `piv_off` – objímka musí končit před USB-C a tlačítky; osa náklonu (nálitky s maticemi) leží na objímce
+- `sl_len`, `tongue_len`, `piv_x`, `piv_off` – objímka musí končit před USB-C a tlačítky; osa náklonu (nálitky s maticemi) leží na objímce
 - rýhované šrouby: M4 x 16 (známo), průměr hlavy (`head_d`)
 - `body_len`, `body_w`, `fan_angle`, `fan_face`, `fan_d`, `fan_len`
 - USB-C na pravém boku: `usb_x`, `usb_z` (pak kontrola kolize konektoru: `part="usbcheck"` musí vyjít prázdný)

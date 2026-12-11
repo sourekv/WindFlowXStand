@@ -72,7 +72,7 @@ sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to f
 // back: flexible tongue with the pin that snaps into the extractor hole
 tongue_w   = 16;       // tongue width around the pin
 slot_w     = 1.2;      // slots on both sides of the tongue, open at the exhaust end
-slot_root  = 5;        // tongue root: this far before the front end of the sleeve
+tongue_len = 37;       // tongue length from the exhaust end (longer = softer; keep below sl_len)
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
 // front: nut boss = tilt pivot
@@ -143,6 +143,8 @@ inner    = body_t + 2*(sl_side + side_gap + ring_h);  // clear width between the
 hole_z   = body_w/2 + hole_off;                  // extractor hole height in body coordinates
 pivot_z  = body_w/2 + piv_off;                   // pivot height in body coordinates
 assert(pivot_z + boss_d/2 < hole_z - tongue_w/2 - slot_w - 0.5, "sleeve: nut boss overlaps the tongue, lower piv_off");
+assert(tongue_len > hole_back + pin_d/2 + 3 && tongue_len <= sl_len - 2,
+       "sleeve: tongue_len must reach past the pin and stay at least 2 mm inside the sleeve");
 assert(piv_x + boss_d/2 <= sl_len, "sleeve: nut boss reaches past the front end, lower piv_x or lengthen sl_len");
 tip_gap  = sl_side - (16 - arm_t - ring_h - side_gap);  // screw tip to extractor face
 echo(str("thumb screw tip stops ", tip_gap, " mm before the extractor face"));
@@ -387,7 +389,7 @@ module sleeve_body() {
         for (m = [0, 1]) translate([0, body_t/2, 0]) mirror([0, m, 0]) translate([0, -body_t/2, 0]) {
             // tongue slots, through the wall only
             for (dz = [tongue_w/2, -tongue_w/2 - slot_w])
-                translate([-1, -w - 1, hole_z + dz]) cube([sl_len - slot_root + 1, w + 1, slot_w]);
+                translate([-1, -w - 1, hole_z + dz]) cube([tongue_len + 1, w + 1, slot_w]);
             // square nut pocket from the inside face, turned 45 degrees (diamond)
             translate([piv_x, -sl_fit + eps, pivot_z]) rotate([90, 0, 0])
                 linear_extrude(height = nd[1] + eps) rotate(45) square(nd[0], center = true);
