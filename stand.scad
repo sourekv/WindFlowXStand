@@ -2,8 +2,8 @@
 //
 // The extractor hangs between two arms on its two included knurled thumb
 // screws (M4 x 16), which go through the arms into its side faces. The holes
-// there are blind and have no thread: glue a low square nut M4 (DIN 562) into
-// each one first.
+// there are blind and have no thread: open the extractor, drill them through
+// (4.5 mm) and glue a low square nut M4 (DIN 562) on the inside of each wall.
 // The screws are the tilt pivot and the tilt lock: loosen, tilt, tighten.
 //
 // Design language follows the extractor: flat faces, straight lines,

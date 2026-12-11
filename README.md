@@ -8,8 +8,9 @@
 
 The extractor hangs between two arms on its two included knurled thumb screws
 (M4 x 16), which go through the arms into its side faces. The holes there are
-blind and have no thread, so a low square nut M4 (DIN 562) is glued into each
-one first (see Assembly). The screws
+blind and have no thread, so the extractor is opened, the holes are drilled
+through and a low square nut M4 (DIN 562) is glued on the inside of each wall
+(see Assembly). The screws
 are the tilt pivot and the tilt lock (loosen, tilt, tighten); the fan face
 already looks down, and the stand adds ±30°. Contact rings on the inner faces
 of the arms define where the arms press. The arms lean back so the USB-C plug
@@ -42,10 +43,12 @@ M4 (DIN 562) and glue.
 
 ### Assembly
 
-1. Extractor: widen the two blind holes in its side faces for a low square nut
-   M4 (DIN 562), check first what is behind the wall, and glue the nuts in at
-   most 6 mm below the surface, with room behind them for the screw tip
-   (the screw reaches 8.6 mm into the body).
+1. Extractor: open it, drill the two blind holes in its side faces through
+   the wall (4.5 mm) and glue a low square nut M4 (DIN 562) on the inside of
+   each wall, centred on the hole. The tightened screw pulls the nut against
+   the wall; the glue only keeps it in place. The screw reaches 8.6 mm into the
+   body: the wall may be at most about 6 mm thick, and behind the nut there
+   must be free space of 8.6 mm minus wall minus 2.2 mm for the screw tip.
 2. Push a square nut into each pocket on the inner side of the arm feet.
 3. Set the arms into the sockets in the base and bolt them from below
    (2 bolts per arm).
@@ -84,8 +87,9 @@ Stojánek na stůl pro odsávačku MECHANIC WindFlow X, tisk na 3D tiskárně.
 
 Odsávačka visí mezi dvěma stojnami na dvou přiložených rýhovaných šroubech
 (M4 x 16), které procházejí stojnami do jejích boků. Otvory v bocích jsou slepé
-a bez závitu, proto se do každého nejdřív vlepí nízká čtvercová matice M4
-(DIN 562), viz Sestavení. Šrouby jsou
+a bez závitu, proto se odsávačka rozebere, otvory se provrtají skrz a na
+vnitřní stranu každé stěny se přilepí nízká čtvercová matice M4 (DIN 562),
+viz Sestavení. Šrouby jsou
 osa náklonu i jeho aretace (povolit, naklonit, utáhnout); plocha s ventilátorem
 už sama míří dolů a stojánek přidá ±30°. Přítlačné kroužky na vnitřní straně
 stojen určují, kde stojna tlačí. Stojny jsou skloněné dozadu, aby jim USB-C
@@ -119,10 +123,12 @@ odsávačku: 2x nízká čtvercová matice M4 (DIN 562) a lepidlo.
 
 ### Sestavení
 
-1. Odsávačka: oba slepé otvory v bocích rozšiřte pro nízkou čtvercovou matici
-   M4 (DIN 562), předtím ověřte, co je za stěnou, a matice vlepte nejvýš 6 mm
-   pod povrch tak, aby za nimi zbylo místo pro konec šroubu (šroub zajede
-   8,6 mm do těla).
+1. Odsávačka: rozeberte ji, oba slepé otvory v bocích provrtejte skrz stěnu
+   (4,5 mm) a na vnitřní stranu každé stěny přilepte nízkou čtvercovou matici
+   M4 (DIN 562) středem na otvor. Dotažený šroub matici přitáhne ke stěně,
+   lepidlo ji jen drží na místě. Šroub zajede 8,6 mm do těla: stěna smí mít
+   nejvýš asi 6 mm a za maticí musí být volné místo 8,6 mm minus stěna minus
+   2,2 mm pro konec šroubu.
 2. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice.
 3. Stojny vložte do lůžek v základně a zespodu přišroubujte (2 šrouby na stojnu).
 4. Odsávačku podržte mezi stojnami a zašroubujte rýhované šrouby.
