@@ -1,19 +1,19 @@
 // WindFlowXStand - desk stand for MECHANIC WindFlow X
 //
-// A one-piece sleeve slides onto the exhaust end of the extractor. Its side
-// walls carry flexible tongues with pins that snap into the two blind holes in
-// the extractor's side faces (no thread there, nothing to drill or glue). Each
-// tongue has a pocket for a low square nut M4 (DIN 562). The sleeve hangs
-// between two arms on the two included knurled thumb screws (M4 x 16), which
-// go through the arms into these nuts. The screws are the tilt pivot and the
-// tilt lock: loosen, tilt, tighten.
+// A one-piece sleeve slides onto the exhaust end of the extractor. At the back,
+// flexible tongues in its side walls carry pins that snap into the two blind
+// holes in the extractor's exhaust cap (no thread there). Further forward each
+// side wall has a boss with a low square nut M4 (DIN 562), put in from the
+// inside. The sleeve hangs between two arms on the two included knurled thumb
+// screws (M4 x 16), which go through the arms into these nuts. The screws are
+// the tilt pivot and the tilt lock: loosen, tilt, tighten.
 //
 // Design language follows the extractor: flat faces, straight lines,
 // 45-degree chamfered edges and cut corners, an octagonal base and grooves
 // echoing the exhaust grille. Print in silver / aluminium-grey matte filament.
 //
 // Coordinates: X forward (fan direction), Y across, Z up.
-// Origin = pivot axis (centre between the screws = axis of the extractor holes).
+// Origin = pivot axis (centre between the thumb screws).
 //
 // Shared library OpenscadPrintLib, found through OPENSCADPATH (see README)
 use <OpenscadPrintLib/holes/counterbore.scad>   // base: socket head counterbores
@@ -62,22 +62,25 @@ usb_drop   = 30;       // cable hanging down from the plug (preview)
 screw_d    = 4.5;      // clearance for the thumb screws M4 x 16 (ISO 273 medium: 4.5)
 head_d     = 14;       // knurled head diameter
 side_gap   = 0.2;      // gap between contact ring and sleeve boss, each side (small: tightening
-                       //   pulls the tongue outward by this much, the pins must stay in the holes)
+                       //   pulls the sleeve wall outward by this much)
 
 /* [Sleeve] */
 // ---------- sleeve on the exhaust end ----------
 sl_len     = 42;       // sleeve length from the exhaust end (must end before the USB-C port and the buttons)
 sl_fit     = 0.3;      // clearance between extractor and sleeve, each side
 sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to flex)
-tongue_w   = 22;       // tongue width around the pin (keep clear of the corner chamfers)
+// back: flexible tongue with the pin that snaps into the extractor hole
+tongue_w   = 16;       // tongue width around the pin
 slot_w     = 1.2;      // slots on both sides of the tongue, open at the exhaust end
 slot_root  = 5;        // tongue root: this far before the front end of the sleeve
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
-boss_d     = 20;       // nut boss on the tongue, the contact ring of the arm presses here
-boss_t     = 9.3;      // boss thickness: the bolt hole (nut_depth + 5.5 deep) must stop well before the pin
-dev_nut    = "M4";     // square nut DIN 562 in the boss (library nut_dims)
-nut_depth  = 4.5;      // nut centre below the boss face
+// front: nut boss = tilt pivot
+piv_x      = 30;       // pivot: distance from the exhaust end (boss must stay on the sleeve)
+piv_off    = -2;       // pivot: + = above the middle of the side face (keep the boss clear of the tongue)
+boss_d     = 20;       // nut boss outside, the contact ring of the arm presses here
+boss_t     = 6.8;      // boss thickness: the screw tip must stop before the extractor
+dev_nut    = "M4";     // square nut DIN 562 in a pocket on the inside face (library nut_dims)
 
 /* [Stand] */
 // ---------- style ----------
@@ -85,7 +88,7 @@ ch         = 1.5;      // edge chamfer of all parts (the extractor has soft cham
 
 // ---------- arms ----------
 pivot_h    = 100;      // pivot height above the desk
-arm_t      = 6;        // arm thickness (thread 16 - arm_t - ring_h - side_gap = 8.8 mm into the boss)
+arm_t      = 6;        // arm thickness (16 - arm_t - ring_h - side_gap = 8.8 mm of screw past the arm)
 tip_w      = 26;       // arm width around the screw
 tip_cut    = 7;        // cut corners at the arm tip
 knee       = 30;       // straight upper part below the pivot, then the arm flares
@@ -137,9 +140,13 @@ eps = 0.01;
 
 sl_side  = sl_fit + sl_wall + boss_t;          // extractor face to boss face
 inner    = body_t + 2*(sl_side + side_gap + ring_h);  // clear width between the arm faces
-pivot_z  = body_w/2 + hole_off;                  // pivot height in body coordinates
-assert(sl_wall + boss_t > 16 - arm_t - ring_h - side_gap + 0.5,
-       "sleeve: the thumb screw would reach the extractor, make boss_t thicker");
+hole_z   = body_w/2 + hole_off;                  // extractor hole height in body coordinates
+pivot_z  = body_w/2 + piv_off;                   // pivot height in body coordinates
+assert(pivot_z + boss_d/2 < hole_z - tongue_w/2 - slot_w - 0.5, "sleeve: nut boss overlaps the tongue, lower piv_off");
+assert(piv_x + boss_d/2 <= sl_len, "sleeve: nut boss reaches past the front end, lower piv_x or lengthen sl_len");
+tip_gap  = sl_side - (16 - arm_t - ring_h - side_gap);  // screw tip to extractor face
+echo(str("thumb screw tip stops ", tip_gap, " mm before the extractor face"));
+assert(tip_gap >= 0.3, "sleeve: the thumb screw would press on the extractor, make boss_t thicker");
 outer    = inner + 2*arm_t;
 base_w   = outer + 2*base_margin;
 base_top = -pivot_h + base_t;
@@ -304,12 +311,12 @@ module usb_plug_geom(cable = true) {
 
 // body coordinates -> stand coordinates at a given tilt
 module device_frame(t) {
-    rotate([0, t, 0]) translate([-hole_back, -body_t/2, -body_w/2 - hole_off]) children();
+    rotate([0, t, 0]) translate([-piv_x, -body_t/2, -pivot_z]) children();
 }
 
 module extractor() {
     c = body_chamfer;
-    rotate([0, tilt, 0]) translate([-hole_back, -body_t/2, -body_w/2 - hole_off]) {
+    rotate([0, tilt, 0]) translate([-piv_x, -body_t/2, -pivot_z]) {
         color("silver", 0.85) difference() {
             intersection() {
                 rotate([90, 0, 0]) translate([0, 0, -body_t]) linear_extrude(height = body_t)
@@ -328,8 +335,8 @@ module extractor() {
                 translate([-1, 0.8, 0.8]) cube([3, body_t - 1.6, body_w - 1.6]);
             }
             // screw holes
-            translate([hole_back, -1, body_w/2 + hole_off]) rotate([-90, 0, 0])
-                cylinder(d = 4, h = body_t + 2);
+            translate([hole_back, -1, hole_z]) rotate([-90, 0, 0])
+                cylinder(d = hole_d, h = body_t + 2);
         }
         // fan ring with hub and blades on the slanted face
         color("lightsteelblue") translate([fan_c[0] - eps, body_t/2, fan_c[1]])
@@ -347,19 +354,24 @@ module extractor() {
 }
 
 // ---------- sleeve (body coordinates: x from the exhaust end, y 0..body_t, z 0..body_w) ----------
-// Tube with the extractor cross-section, open at both ends. In each side wall
-// two slots open at the exhaust end cut a tongue; the tongue carries the pin
-// (inside, 45-degree cone so the extractor slides over it) and the nut boss
-// (outside). Printed standing on the exhaust end: walls vertical, the boss
-// reaches down to the bed, the nut slot opens upward, the pin cone is 45 degrees.
+// Tube with the extractor cross-section, open at both ends. Back: in each side
+// wall two slots open at the exhaust end cut a tongue that carries the pin
+// (inside, 45-degree cone, so the extractor slides over it and the pin snaps
+// into the hole). Front: a boss outside with the square nut M4 in a pocket on
+// the inside face (put in before sliding the sleeve on, the extractor then
+// keeps it in place; the tightened screw pulls it against the wall). Printed
+// standing on the exhaust end: walls vertical, the boss reaches down to the
+// bed, the nut pocket is a diamond (45-degree roof), the bolt hole has a
+// one-layer bridge on top, the pin cone is 45 degrees.
 module sleeve_side_2d() {          // boss outline in X-Z (2D x = X, 2D y = Z)
     hull() {
-        translate([hole_back, pivot_z]) circle(d = boss_d);
+        translate([piv_x, pivot_z]) circle(d = boss_d);
         translate([0, pivot_z - boss_d/2]) square([eps, boss_d]);
     }
 }
 module sleeve_body() {
     w = sl_fit + sl_wall;
+    nd = nut_dims("square", dev_nut);                 // [side, thickness, bolt d] with clearance
     difference() {
         union() {
             difference() {
@@ -375,17 +387,19 @@ module sleeve_body() {
         for (m = [0, 1]) translate([0, body_t/2, 0]) mirror([0, m, 0]) translate([0, -body_t/2, 0]) {
             // tongue slots, through the wall only
             for (dz = [tongue_w/2, -tongue_w/2 - slot_w])
-                translate([-1, -w - 1, pivot_z + dz]) cube([sl_len - slot_root + 1, w + 1, slot_w]);
-            // square nut pocket, slot toward +X (up in print), bolt along Y
-            translate([hole_back, -sl_side + nut_depth, pivot_z])
+                translate([-1, -w - 1, hole_z + dz]) cube([sl_len - slot_root + 1, w + 1, slot_w]);
+            // square nut pocket from the inside face, turned 45 degrees (diamond)
+            translate([piv_x, -sl_fit + eps, pivot_z]) rotate([90, 0, 0])
+                linear_extrude(height = nd[1] + eps) rotate(45) square(nd[0], center = true);
+            // bolt hole along Y, bridge toward +X (up in print)
+            translate([piv_x, -sl_side - 1, pivot_z])
                 multmatrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])
-                    nut_pocket("square", dev_nut, open_len = boss_d, l = 2 * (nut_depth + 1),
-                               layer_h = layer_h, orient = "standing");
+                    bridged_hole(nd[2], sl_side + 1, layer_h, center = false);
         }
     }
     // pins into the extractor holes: short collar, then a 45-degree cone
     for (m = [0, 1]) translate([0, body_t/2, 0]) mirror([0, m, 0]) translate([0, -body_t/2, 0])
-        translate([hole_back, -sl_fit - eps, pivot_z]) rotate([-90, 0, 0]) {
+        translate([hole_back, -sl_fit - eps, hole_z]) rotate([-90, 0, 0]) {
             cylinder(d = pin_d, h = sl_fit + 0.2 + eps);
             translate([0, 0, sl_fit + 0.2]) cylinder(d1 = pin_d, d2 = pin_d - 2*(pin_h - 0.2), h = pin_h - 0.2);
         }
