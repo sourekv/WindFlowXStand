@@ -16,7 +16,7 @@ $libCommit = git -C $lib rev-parse HEAD
 $libDirty = if (git -C $lib status --porcelain -- holes chamfers fillets) { " (uncommitted changes)" } else { "" }
 Set-Content (Join-Path $out "library_version.txt") "OpenscadPrintLib $libCommit$libDirty"
 
-foreach ($pt in "arm_right", "arm_left") { Invoke-Scad @("-o", (Join-Path $out "$pt.stl"), "-D", "part=`"$pt`"", $src) }
+foreach ($pt in "arm_right", "arm_left", "sleeve") { Invoke-Scad @("-o", (Join-Path $out "$pt.stl"), "-D", "part=`"$pt`"", $src) }
 foreach ($h in "socket", "countersunk") {
     Invoke-Scad @("-o", (Join-Path $out "base_$h.stl"), "-D", 'part="base"', "-D", "head_type=`"$h`"", $src)
     Invoke-Scad @("-o", (Join-Path $out "print_all_$h.stl"), "-D", 'part="print_all"', "-D", "head_type=`"$h`"", $src)
@@ -35,4 +35,5 @@ Invoke-Scad (@("-o", (Join-Path $out "preview_stand_only.png"), "-D", 'part="ass
 Invoke-Scad (@("-o", (Join-Path $out "preview_side_0.png"), "-D", 'part="assembly"', "-D", "tilt=0") + $img + @("--camera=0,0,0,90,0,0,0", "--projection=ortho", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_usb_side.png"), "-D", 'part="assembly"', "-D", "tilt=0") + $img + @("--camera=0,0,0,65,0,140,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_bottom.png"), "-D", 'part="base_flipped"') + $img + @("--camera=0,0,0,30,0,20,0", $src))
+Invoke-Scad (@("-o", (Join-Path $out "preview_sleeve.png"), "-D", 'part="sleeve"') + $img + @("--camera=0,0,0,55,0,30,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_print_all.png"), "-D", 'part="print_all"') + $img + @("--camera=0,0,0,45,0,30,0", $src))
