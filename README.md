@@ -6,8 +6,10 @@
 
 3D-printed desk stand for the MECHANIC WindFlow X fume extractor.
 
-The extractor hangs between two arms on its two included knurled thumb screws,
-which go through the arms into the threaded holes on its side faces. The screws
+The extractor hangs between two arms on its two included knurled thumb screws
+(M4 x 16), which go through the arms into its side faces. The holes there are
+blind and have no thread, so a low square nut M4 (DIN 562) is glued into each
+one first (see Assembly). The screws
 are the tilt pivot and the tilt lock (loosen, tilt, tighten); the fan face
 already looks down, and the stand adds ±30°. Contact rings on the inner faces
 of the arms define where the arms press. The arms lean back so the USB-C plug
@@ -35,14 +37,19 @@ top (`bridged_hole`), so the bolts go in without drilling. Silver or aluminium-g
 
 Hardware: 4x M3x12 socket head bolt (ISO 4762) or 4x M3x14 countersunk bolt
 (ISO 10642), matching the base variant; 4x M3 square nut (DIN 562);
-optionally 4 stick-on rubber feet (10 mm).
+optionally 4 stick-on rubber feet (10 mm). For the extractor: 2x low square nut
+M4 (DIN 562) and glue.
 
 ### Assembly
 
-1. Push a square nut into each pocket on the inner side of the arm feet.
-2. Set the arms into the sockets in the base and bolt them from below
+1. Extractor: widen the two blind holes in its side faces for a low square nut
+   M4 (DIN 562), check first what is behind the wall, and glue the nuts in at
+   most 6 mm below the surface, with room behind them for the screw tip
+   (the screw reaches 8.6 mm into the body).
+2. Push a square nut into each pocket on the inner side of the arm feet.
+3. Set the arms into the sockets in the base and bolt them from below
    (2 bolts per arm).
-3. Hold the extractor between the arms and screw in the thumb screws.
+4. Hold the extractor between the arms and screw in the thumb screws.
 
 ### Files
 
@@ -75,8 +82,10 @@ Then re-render and check the clearance at ±30° tilt and the tipping stability.
 
 Stojánek na stůl pro odsávačku MECHANIC WindFlow X, tisk na 3D tiskárně.
 
-Odsávačka visí mezi dvěma stojnami na dvou přiložených rýhovaných šroubech,
-které procházejí stojnami do závitových otvorů na jejích bocích. Šrouby jsou
+Odsávačka visí mezi dvěma stojnami na dvou přiložených rýhovaných šroubech
+(M4 x 16), které procházejí stojnami do jejích boků. Otvory v bocích jsou slepé
+a bez závitu, proto se do každého nejdřív vlepí nízká čtvercová matice M4
+(DIN 562), viz Sestavení. Šrouby jsou
 osa náklonu i jeho aretace (povolit, naklonit, utáhnout); plocha s ventilátorem
 už sama míří dolů a stojánek přidá ±30°. Přítlačné kroužky na vnitřní straně
 stojen určují, kde stojna tlačí. Stojny jsou skloněné dozadu, aby jim USB-C
@@ -105,13 +114,18 @@ tisku vodorovně: jsou kulaté s krátkým mostem přes jednu vrstvu nahoře
 
 Spojovací materiál: 4x šroub M3x12 s válcovou hlavou (ISO 4762) nebo 4x šroub
 M3x14 se zapuštěnou hlavou (ISO 10642), podle varianty základny; 4x čtvercová
-matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm).
+matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm). Pro
+odsávačku: 2x nízká čtvercová matice M4 (DIN 562) a lepidlo.
 
 ### Sestavení
 
-1. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice.
-2. Stojny vložte do lůžek v základně a zespodu přišroubujte (2 šrouby na stojnu).
-3. Odsávačku podržte mezi stojnami a zašroubujte rýhované šrouby.
+1. Odsávačka: oba slepé otvory v bocích rozšiřte pro nízkou čtvercovou matici
+   M4 (DIN 562), předtím ověřte, co je za stěnou, a matice vlepte nejvýš 6 mm
+   pod povrch tak, aby za nimi zbylo místo pro konec šroubu (šroub zajede
+   8,6 mm do těla).
+2. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice.
+3. Stojny vložte do lůžek v základně a zespodu přišroubujte (2 šrouby na stojnu).
+4. Odsávačku podržte mezi stojnami a zašroubujte rýhované šrouby.
 
 ### Soubory
 
