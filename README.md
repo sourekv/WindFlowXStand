@@ -85,8 +85,8 @@ The plug collision check
 
 Still estimates (they only shape the preview of the extractor): `fan_angle`,
 `fan_face`, `fan_d`, `fan_len`, `usb_z`; the
-thumb screw head diameter `head_d`. Before printing, check the fit of the
-sleeve (`sl_fit`) and the tipping stability.
+thumb screw head diameter `head_d`. The sleeve was test printed in PETG
+(commit c6dad8f) and fits well. Still to check: the tipping stability.
 
 ### Possible changes
 
@@ -179,8 +179,8 @@ prázdná.
 
 Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
 `fan_d`, `fan_len`, `usb_z`; průměr hlavy
-rýhovaného šroubu `head_d`. Před tiskem ověřit vůli objímky (`sl_fit`) a
-stabilitu proti převržení.
+rýhovaného šroubu `head_d`. Objímka je vyzkoušená (tisk z PETG, commit
+c6dad8f), sedí dobře. Zbývá ověřit stabilitu proti převržení.
 
 ### Výhled
 
