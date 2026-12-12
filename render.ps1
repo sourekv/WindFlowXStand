@@ -6,6 +6,9 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $img  = @("--imgsize=1400,1050", "--viewall", "--autocenter", "--colorscheme=Tomorrow")
 
 function Invoke-Scad([string[]]$a) {
+    # Windows PowerShell 5.1 (and pwsh before 7.3) drop embedded quotes from native
+    # arguments, so part="arm_left" would arrive as part=arm_left and render everything
+    if ($PSVersionTable.PSVersion -lt [version]"7.3") { $a = $a | ForEach-Object { $_ -replace '"', '\"' } }
     $log = & $scad @a 2>&1 | Out-String
     if ($LASTEXITCODE -ne 0 -or $log -match "ERROR|WARNING") { Write-Host $log }
 }
