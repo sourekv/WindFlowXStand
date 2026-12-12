@@ -27,7 +27,7 @@ flat faces, 45° chamfers, cut corners, an octagonal base and grille-like groove
 | `output/arm_right.stl` | lying on its flat outer face (layers run along the arm, nut pockets open upward) |
 | `output/arm_left.stl` | the same, mirrored |
 | `output/sleeve.stl` | standing on the exhaust end (walls vertical, diamond nut pockets, pins with 45° cones); print in PETG, the tongues have to flex |
-| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 254 x 242 mm (fits a 256 mm bed) |
+| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 238 x 228 mm |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | the same with plain counterbores, for OrcaSlicer / Bambu Studio with "Bridge counterbore holes" turned on |
 
 No supports: the counterbores under the base print with two bridge layers
@@ -73,18 +73,17 @@ of two halves bolted together.
 
 ### Status
 
-The extractor dimensions are **estimates from photos**. Before printing,
-measure and fill in (Extractor and Screws sections of `stand.scad`):
+Measured with a caliper (marked MEASURED in `stand.scad`): side faces apart
+(`body_t` 51.26), side face height and length (`body_w` 57.39, `body_len`
+102.66), blind hole centre (`hole_back` 5.11 from the exhaust end, `hole_top`
+21.42 below the top edge) and diameter (`hole_d` 3.96), USB-C port (34 to 42.6
+from the exhaust end, `usb_x` 38.3). The plug collision check
+(`part="usbcheck"`) renders empty over ±30°.
 
-- `body_t` – distance between the side faces with the screw holes (0.1 mm)
-- `hole_back`, `hole_off`, `hole_d` – blind hole position (from the exhaust end, from the middle) and diameter
-- holes on both sides directly opposite each other?
-- `sl_len`, `tongue_len`, `piv_x`, `piv_off` – the sleeve must end before the USB-C port and the buttons; the pivot (nut bosses) sits on the sleeve
-- thumb screws: M4 x 16 (known), head diameter (`head_d`)
-- `body_len`, `body_w`, `fan_angle`, `fan_face`, `fan_d`, `fan_len`
-- USB-C port on the right side face: `usb_x`, `usb_z` (then run the plug collision check: `part="usbcheck"` must render empty)
-
-Then re-render and check the clearance at ±30° tilt and the tipping stability.
+Still estimates (they only shape the preview of the extractor): `fan_angle`,
+`fan_face`, `fan_d`, `fan_len`, `cap_len`, `body_chamfer`, `usb_z`; the
+thumb screw head diameter `head_d`. Before printing, check the fit of the
+sleeve (`sl_fit`) and the tipping stability.
 
 ## Česky
 
@@ -113,7 +112,7 @@ a drážky jako mřížka výfuku.
 | `output/arm_right.stl` | naležato na rovné vnější ploše (vrstvy po délce stojny, kapsy na matice nahoru) |
 | `output/arm_left.stl` | totéž, zrcadlově |
 | `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, kapsy na matice ve tvaru kosočtverce, výstupky s kužely 45°); tisknout z PETG, jazýčky musí pružit |
-| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 254 x 242 mm (vejde se na podložku 256 mm) |
+| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 238 x 228 mm |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
 
 Bez podpěr: válcová zahloubení ve spodku základny se tisknou se dvěma vrstvami mostů
@@ -157,18 +156,17 @@ polovin sešroubovaných k sobě.
 
 ### Stav
 
-Rozměry odsávačky jsou **odhad z fotek**. Před tiskem je potřeba změřit a
-doplnit (oddíly Extractor a Screws ve `stand.scad`):
+Změřeno posuvkou (ve `stand.scad` označeno MEASURED): vzdálenost boků
+(`body_t` 51,26), výška a délka boku (`body_w` 57,39, `body_len` 102,66),
+střed slepého otvoru (`hole_back` 5,11 od výfuku, `hole_top` 21,42 pod horní
+hranou) a jeho průměr (`hole_d` 3,96), USB-C (34 až 42,6 od výfuku, `usb_x`
+38,3). Kontrola kolize konektoru (`part="usbcheck"`) vychází v rozsahu ±30°
+prázdná.
 
-- `body_t` – vzdálenost bočních ploch s otvory pro šrouby (na 0,1 mm)
-- `hole_back`, `hole_off`, `hole_d` – poloha slepého otvoru (od výfuku, od středu) a jeho průměr
-- jsou otvory na obou bocích přesně proti sobě?
-- `sl_len`, `tongue_len`, `piv_x`, `piv_off` – objímka musí končit před USB-C a tlačítky; osa náklonu (nálitky s maticemi) leží na objímce
-- rýhované šrouby: M4 x 16 (známo), průměr hlavy (`head_d`)
-- `body_len`, `body_w`, `fan_angle`, `fan_face`, `fan_d`, `fan_len`
-- USB-C na pravém boku: `usb_x`, `usb_z` (pak kontrola kolize konektoru: `part="usbcheck"` musí vyjít prázdný)
-
-Pak znovu vyrenderovat a zkontrolovat vůli při náklonu ±30° a stabilitu proti převržení.
+Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
+`fan_d`, `fan_len`, `cap_len`, `body_chamfer`, `usb_z`; průměr hlavy
+rýhovaného šroubu `head_d`. Před tiskem ověřit vůli objímky (`sl_fit`) a
+stabilitu proti převržení.
 
 ## License
 

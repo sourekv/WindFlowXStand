@@ -34,27 +34,27 @@ show_device = true;
 tilt = 0;              // [-30:5:30]
 
 /* [Extractor] */
-// ---------- extractor (ESTIMATES from photos - replace with measured values) ----------
+// ---------- extractor (caliper values marked MEASURED, the rest are estimates) ----------
 // Seen from the side (screw face): long box, exhaust cap at the back, the fan
 // sits on a slanted front face that looks forward and down.
-body_t     = 66;       // distance between the two screw faces (outside) - measure to 0.1 mm
-body_w     = 74;       // height of the side face (top to bottom at the back)
-body_len   = 135;      // length along the top edge, exhaust end to front edge, fan ring excluded
-hole_back  = 11;       // blind hole in the side face: distance from the exhaust end
-hole_off   = 18;       // blind hole: + = above the middle of the side face (fan facing down)
-hole_d     = 4;        // blind hole diameter (about M4, no thread)
+body_t     = 51.26;    // MEASURED: distance between the two side faces
+body_w     = 57.39;    // MEASURED: height of the side face (top to bottom at the back)
+body_len   = 102.66;   // MEASURED: length of the side face, exhaust end to front edge, fan ring excluded
+hole_back  = 5.11;     // MEASURED: blind hole centre from the exhaust end (3.13 to the hole edge + r)
+hole_top   = 21.42;    // MEASURED: blind hole centre below the top edge (19.44 to the hole edge + r)
+hole_d     = 3.96;     // MEASURED: blind hole diameter (no thread)
 fan_angle  = 35;       // fan axis below horizontal when the body is level
-fan_face   = 70;       // length of the slanted fan face (from the top front edge down)
-top_ch     = 4;        // chamfer between the top and the fan face
-fan_d      = 62;       // fan ring outer diameter
+fan_face   = 54;       // length of the slanted fan face (from the top front edge down)
+top_ch     = 3;        // chamfer between the top and the fan face
+fan_d      = 48;       // fan ring outer diameter
 fan_len    = 6;        // how far the fan ring sticks out
-cap_len    = 22;       // exhaust cap (separate section at the back)
-body_chamfer = 6;      // chamfer of the long edges
-fin_pitch  = 5;        // exhaust grille
+cap_len    = 17;       // exhaust cap (separate section at the back)
+body_chamfer = 4.5;      // chamfer of the long edges
+fin_pitch  = 4;        // exhaust grille
 fin_depth  = 4;
-// USB-C port on the RIGHT side face (seen from the front, i.e. +Y) - GUESS, measure
-usb_x      = 74;       // port centre: distance from the exhaust end
-usb_z      = 12;       // port centre: distance from the bottom edge
+// USB-C port on the RIGHT side face (seen from the front, i.e. +Y)
+usb_x      = 38.3;     // MEASURED: port from 34 to 42.6 from the exhaust end, centre
+usb_z      = 9;        // port centre: distance from the bottom edge
 usb_plug   = [12.5, 26, 6.5];  // plug overmold: along body, sticking out, height
 usb_drop   = 30;       // cable hanging down from the plug (preview)
 /* [Screws] */
@@ -66,7 +66,7 @@ side_gap   = 0.2;      // gap between contact ring and sleeve boss, each side (s
 
 /* [Sleeve] */
 // ---------- sleeve on the exhaust end ----------
-sl_len     = 42;       // sleeve length from the exhaust end (must end before the USB-C port and the buttons)
+sl_len     = 27;       // sleeve length from the exhaust end (USB-C from 34, light button from 34-35: keep below ~32)
 sl_fit     = 0.3;      // clearance between extractor and sleeve, each side
 sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to flex)
 // back: flexible tongue with the pin that snaps into the extractor hole
@@ -76,8 +76,8 @@ tongue_len = 20;       // tongue length from the exhaust end (longer = softer; k
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
 // front: nut boss = tilt pivot
-piv_x      = 30;       // pivot: distance from the exhaust end (boss must stay on the sleeve)
-piv_off    = -2;       // pivot: + = above the middle of the side face (keep the boss clear of the tongue)
+piv_x      = 10;       // pivot: distance from the exhaust end (boss must stay on the sleeve)
+piv_off    = -12.5;       // pivot: + = above the middle of the side face (keep the boss clear of the tongue)
 boss_d     = 20;       // nut boss outside, the contact ring of the arm presses here
 boss_t     = 6.8;      // boss thickness: the screw tip must stop before the extractor
 dev_nut    = "M4";     // square nut DIN 562 in a pocket on the inside face (library nut_dims)
@@ -140,7 +140,7 @@ eps = 0.01;
 
 sl_side  = sl_fit + sl_wall + boss_t;          // extractor face to boss face
 inner    = body_t + 2*(sl_side + side_gap + ring_h);  // clear width between the arm faces
-hole_z   = body_w/2 + hole_off;                  // extractor hole height in body coordinates
+hole_z   = body_w - hole_top;                    // extractor hole height in body coordinates
 pivot_z  = body_w/2 + piv_off;                   // pivot height in body coordinates
 assert(pivot_z + boss_d/2 < hole_z - tongue_w/2 - slot_w - 0.5, "sleeve: nut boss overlaps the tongue, lower piv_off");
 assert(tongue_len > hole_back + pin_d/2 + 3 && tongue_len <= sl_len - 2,
