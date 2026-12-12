@@ -1,10 +1,10 @@
 // WindFlowXStand - desk stand for MECHANIC WindFlow X
 //
 // A one-piece sleeve slides onto the exhaust end of the extractor. At the back,
-// flexible tongues in its side walls carry pins that snap into the two blind
+// the flexing side walls (optionally tongues, tongue_len) carry pins that snap into the two blind
 // holes in the extractor's exhaust cap (no thread there). Further forward each
-// side wall has a boss with a low square nut M4 (DIN 562), put in from the
-// inside. The sleeve hangs between two arms on the two included knurled thumb
+// side wall has a boss with a low square nut M4 (DIN 562), slid in from the
+// exhaust end. The sleeve hangs between two arms on the two included knurled thumb
 // screws (M4 x 16), which go through the arms into these nuts. The screws are
 // the tilt pivot and the tilt lock: loosen, tilt, tighten.
 //
@@ -77,14 +77,14 @@ sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to f
 // back: flexible tongue with the pin that snaps into the extractor hole
 tongue_w   = 12;       // tongue width around the pin
 slot_w     = 1.2;      // slots on both sides of the tongue, open at the exhaust end
-tongue_len = 14;       // tongue length from the exhaust end (longer = softer; keep below sl_len)
+tongue_len = 0;        // tongue length from the exhaust end (longer = softer; keep below sl_len); 0 = no tongues, the whole sleeve flexes
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
 // front: nut boss = tilt pivot
 piv_x      = 9;        // pivot: distance from the exhaust end (boss must stay on the sleeve)
 boss_d     = 18;       // nut boss outside (= ring_od), the contact ring of the arm presses here
 boss_t     = 6.8;      // boss thickness: the screw tip must stop before the extractor
-dev_nut    = "M4";     // square nut DIN 562 in a pocket on the inside face (library nut_dims)
+dev_nut    = "M4";     // square nut DIN 562, slid into the boss from the exhaust end (library nut_dims)
 
 /* [Stand] */
 // ---------- style ----------
@@ -156,7 +156,7 @@ pivot_z  = hole_z - tongue_w/2 - slot_w - 0.5 - boss_d/2;
 echo(str("pivot: ", piv_x, " mm from the exhaust end, ", pivot_z - bottom_z(0), " mm above the bottom edge at the back"));
 assert(pivot_z - boss_d/2 > bottom_z(0) - sl_fit - sl_wall, "sleeve: nut boss reaches below the sleeve");
 assert(piv_x >= boss_d/2, "sleeve: nut boss sticks out past the exhaust end");
-assert(tongue_len > hole_back + pin_d/2 + 3 && tongue_len <= sl_len - 2,
+assert(tongue_len == 0 || tongue_len > hole_back + pin_d/2 + 3 && tongue_len <= sl_len - 2,
        "sleeve: tongue_len must reach past the pin and stay at least 2 mm inside the sleeve");
 assert(piv_x + boss_d/2 <= sl_len, "sleeve: nut boss reaches past the front end, lower piv_x or lengthen sl_len");
 tip_gap  = sl_side - (16 - arm_t - ring_h - side_gap);  // screw tip to extractor face
@@ -369,15 +369,16 @@ module extractor() {
 }
 
 // ---------- sleeve (body coordinates: x from the exhaust end, y 0..body_t, z 0..body_w) ----------
-// Tube with the extractor cross-section, open at both ends. Back: in each side
-// wall two slots open at the exhaust end cut a tongue that carries the pin
-// (inside, 45-degree cone, so the extractor slides over it and the pin snaps
-// into the hole). Front: a boss outside with the square nut M4 in a pocket on
-// the inside face (put in before sliding the sleeve on, the extractor then
-// keeps it in place; the tightened screw pulls it against the wall). Printed
-// standing on the exhaust end: walls vertical, the boss reaches down to the
-// bed, the nut pocket is a diamond (45-degree roof), the bolt hole has a
-// one-layer bridge on top, the pin cone is 45 degrees.
+// Tube with the extractor cross-section, open at both ends. Back: each side
+// wall carries a pin (inside, 45-degree cone, so the extractor slides over it
+// and the pin snaps into the hole); the walls flex, optional slots cut a
+// tongue around the pin (tongue_len > 0). Front: a boss outside with the
+// square nut M4 in a pocket just outside the wall, slid in from the exhaust
+// end (the screw holds it, the tightened screw pulls it against the boss).
+// Printed standing on the exhaust end, the only flat face of the extractor
+// end: walls vertical, the boss reaches down to the bed, the nut slot opens
+// onto the bed with a short bridge on top, the bolt hole has a one-layer
+// bridge on top, the pin cone is 45 degrees.
 module sleeve_side_2d() {          // boss outline in X-Z (2D x = X, 2D y = Z)
     hull() {
         translate([piv_x, pivot_z]) circle(d = boss_d);
@@ -410,11 +411,11 @@ module sleeve_body() {
         }
         for (m = [0, 1]) translate([0, body_t/2, 0]) mirror([0, m, 0]) translate([0, -body_t/2 + dy, 0]) {
             // tongue slots, through the wall only
-            for (dz = [tongue_w/2, -tongue_w/2 - slot_w])
+            if (tongue_len > 0) for (dz = [tongue_w/2, -tongue_w/2 - slot_w])
                 translate([-1, -w - 1, hole_z + dz]) cube([tongue_len + 1, w + 1, slot_w]);
-            // square nut pocket from the inside face, turned 45 degrees (diamond)
-            translate([piv_x, -sl_fit + 0.5, pivot_z]) rotate([90, 0, 0])
-                linear_extrude(height = nd[1] + 0.5) rotate(45) square(nd[0], center = true);
+            // square nut pocket in the boss, just outside the wall, slid in from the exhaust end
+            // (in print the slot opens onto the bed; its ceiling is a short bridge across nd[1])
+            translate([-1, -w - nd[1], pivot_z - nd[0]/2]) cube([piv_x + nd[0]/2 + 1, nd[1] + eps, nd[0]]);
             // bolt hole along Y, bridge toward +X (up in print)
             translate([piv_x, -sl_side - 1, pivot_z])
                 multmatrix([[0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1]])

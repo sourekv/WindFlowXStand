@@ -7,10 +7,10 @@
 3D-printed desk stand for the MECHANIC WindFlow X fume extractor.
 
 A one-piece sleeve slides onto the exhaust end of the extractor. At the back,
-flexible tongues in its side walls carry pins that snap into the two blind
+the flexing side walls carry pins that snap into the two blind
 holes in the extractor's exhaust cap (there is no thread in them; nothing to
-open, drill or glue). Further forward each side wall has a boss with a pocket
-on the inside face for a low square nut M4 (DIN 562). The sleeve hangs between
+open, drill or glue). Further forward each side wall has a boss with a slot
+from the back end for a low square nut M4 (DIN 562). The sleeve hangs between
 two arms on the two included knurled thumb screws (M4 x 16), which go through
 the arms into these nuts. The screws are the tilt pivot and the tilt lock (loosen, tilt, tighten); the fan face
 already looks down, and the stand adds ±30°. Contact rings on the inner faces
@@ -26,7 +26,7 @@ flat faces, 45° chamfers, cut corners, an octagonal base and grille-like groove
 | `output/base_countersunk.stl` | the same with 90° countersinks for countersunk bolts |
 | `output/arm_right.stl` | lying on its flat outer face (layers run along the arm, nut pockets open upward) |
 | `output/arm_left.stl` | the same, mirrored |
-| `output/sleeve.stl` | standing on the exhaust end (walls vertical, diamond nut pockets, pins with 45° cones); print in PETG, the tongues have to flex |
+| `output/sleeve.stl` | standing on the exhaust end (walls vertical, nut slots open on the bed, pins with 45° cones); print in PETG, the walls have to flex |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 238 x 228 mm |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | the same with plain counterbores, for OrcaSlicer / Bambu Studio with "Bridge counterbore holes" turned on |
 
@@ -45,10 +45,10 @@ the sleeve.
 
 ### Assembly
 
-1. Put a square nut M4 into each pocket on the inside of the sleeve walls.
-2. Slide the sleeve onto the exhaust end of the extractor until both pins
-   snap into the holes in the exhaust cap; the extractor now keeps the nuts in
-   their pockets.
+1. Slide the sleeve onto the exhaust end of the extractor until both pins
+   snap into the holes in the exhaust cap.
+2. Slide a square nut M4 into each boss from the back end (the slot opens
+   on the exhaust side); the thumb screw then keeps it in place.
 3. Push a square nut into each pocket on the inner side of the arm feet.
 4. Set the arms into the sockets in the base and bolt them from below
    (2 bolts per arm).
@@ -86,8 +86,8 @@ The plug collision check
 Still estimates (they only shape the preview of the extractor): `fan_angle`,
 `fan_face`, `fan_d`, `fan_len`, `usb_z`; the
 thumb screw head diameter `head_d`. The sleeve was test printed in PETG
-(commit c6dad8f) and fits well. The tongues were then shortened from 20 to
-14 mm (`tongue_len`) for a firmer hold, not yet printed. Still to check: the
+(commit c6dad8f) and fits well. The sleeve walls flex enough on their own, so
+the tongue slots were dropped (`tongue_len = 0`); not yet printed without them. Still to check: the
 tipping stability.
 
 ### Possible changes
@@ -104,9 +104,9 @@ tipping stability.
 Stojánek na stůl pro odsávačku MECHANIC WindFlow X, tisk na 3D tiskárně.
 
 Na zadní konec odsávačky (výfuk) se nasune jednodílná objímka. Vzadu nesou
-pružné jazýčky v jejích bocích výstupky, které zacvaknou do dvou slepých otvorů
+pružné boky výstupky, které zacvaknou do dvou slepých otvorů
 v zadním víčku odsávačky (závit v nich není; nic se nerozebírá, nevrtá ani
-nelepí). Dál vpředu má každý bok nálitek s kapsou na vnitřní straně pro nízkou
+nelepí). Dál vpředu má každý bok nálitek se zářezem od zadního konce pro nízkou
 čtvercovou matici M4 (DIN 562). Objímka visí mezi dvěma stojnami na dvou
 přiložených rýhovaných šroubech (M4 x 16), které procházejí stojnami do těchto
 matic. Šrouby jsou
@@ -125,7 +125,7 @@ a drážky jako mřížka výfuku.
 | `output/base_countersunk.stl` | totéž s kuželovými zahloubeními 90° pro šrouby se zapuštěnou hlavou |
 | `output/arm_right.stl` | naležato na rovné vnější ploše (vrstvy po délce stojny, kapsy na matice nahoru) |
 | `output/arm_left.stl` | totéž, zrcadlově |
-| `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, kapsy na matice ve tvaru kosočtverce, výstupky s kužely 45°); tisknout z PETG, jazýčky musí pružit |
+| `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, zářezy na matice otevřené na podložku, výstupky s kužely 45°); tisknout z PETG, boky musí pružit |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 238 x 228 mm |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
 
@@ -144,9 +144,10 @@ matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm); 2x ní
 
 ### Sestavení
 
-1. Do kapes na vnitřní straně boků objímky vložte čtvercové matice M4.
-2. Objímku nasuňte na zadní konec odsávačky, až oba výstupky zacvaknou do
-   otvorů v zadním víčku; odsávačka pak drží matice v kapsách.
+1. Objímku nasuňte na zadní konec odsávačky, až oba výstupky zacvaknou do
+   otvorů v zadním víčku.
+2. Do každého nálitku zasuňte zezadu (od výfuku) čtvercovou matici M4;
+   pak ji drží rýhovaný šroub.
 3. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice.
 4. Stojny vložte do lůžek v základně a zespodu přišroubujte (2 šrouby na stojnu).
 5. Odsávačku s objímkou podržte mezi stojnami a rýhované šrouby zašroubujte
@@ -182,8 +183,8 @@ prázdná.
 Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
 `fan_d`, `fan_len`, `usb_z`; průměr hlavy
 rýhovaného šroubu `head_d`. Objímka je vyzkoušená (tisk z PETG, commit
-c6dad8f), sedí dobře. Potom byly jazýčky zkráceny z 20 na 14 mm
-(`tongue_len`) pro pevnější držení, to zatím vytištěné není. Zbývá ověřit
+c6dad8f), sedí dobře. Celý rámeček objímky pruží dost, proto byly
+zářezy jazýčků zrušeny (`tongue_len = 0`); bez nich zatím vytištěná není. Zbývá ověřit
 stabilitu proti převržení.
 
 ### Výhled
