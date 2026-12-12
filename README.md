@@ -77,11 +77,14 @@ Measured with a caliper (marked MEASURED in `stand.scad`): side faces apart
 (`body_t` 51.26), side face height and length (`body_w` 57.39, `body_len`
 102.66), blind hole centre (`hole_back` 5.11 from the exhaust end, `hole_top`
 21.42 below the top edge) and diameter (`hole_d` 3.96), USB-C port (34 to 42.6
-from the exhaust end, `usb_x` 38.3). The plug collision check
+from the exhaust end, `usb_x` 38.3), the narrower back end (`back_h` 49.3
+high up to 15 mm from the end, `h30` 53.5 at 30 mm, `back_t` 51 wide; exhaust
+cap `cap_len` 14; edges rounded about r 1.5). The sleeve follows this profile.
+The plug collision check
 (`part="usbcheck"`) renders empty over ±30°.
 
 Still estimates (they only shape the preview of the extractor): `fan_angle`,
-`fan_face`, `fan_d`, `fan_len`, `cap_len`, `body_chamfer`, `usb_z`; the
+`fan_face`, `fan_d`, `fan_len`, `usb_z`; the
 thumb screw head diameter `head_d`. Before printing, check the fit of the
 sleeve (`sl_fit`) and the tipping stability.
 
@@ -160,11 +163,13 @@ Změřeno posuvkou (ve `stand.scad` označeno MEASURED): vzdálenost boků
 (`body_t` 51,26), výška a délka boku (`body_w` 57,39, `body_len` 102,66),
 střed slepého otvoru (`hole_back` 5,11 od výfuku, `hole_top` 21,42 pod horní
 hranou) a jeho průměr (`hole_d` 3,96), USB-C (34 až 42,6 od výfuku, `usb_x`
-38,3). Kontrola kolize konektoru (`part="usbcheck"`) vychází v rozsahu ±30°
+38,3), užší zadní konec (`back_h` výška 49,3 do 15 mm od konce, `h30` 53,5 ve
+30 mm, `back_t` šířka 51; víčko `cap_len` 14; hrany zaoblené asi r 1,5).
+Objímka tento tvar kopíruje. Kontrola kolize konektoru (`part="usbcheck"`) vychází v rozsahu ±30°
 prázdná.
 
 Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
-`fan_d`, `fan_len`, `cap_len`, `body_chamfer`, `usb_z`; průměr hlavy
+`fan_d`, `fan_len`, `usb_z`; průměr hlavy
 rýhovaného šroubu `head_d`. Před tiskem ověřit vůli objímky (`sl_fit`) a
 stabilitu proti převržení.
 
