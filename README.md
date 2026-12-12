@@ -88,6 +88,15 @@ Still estimates (they only shape the preview of the extractor): `fan_angle`,
 thumb screw head diameter `head_d`. Before printing, check the fit of the
 sleeve (`sl_fit`) and the tipping stability.
 
+### Possible changes
+
+- USB-C power does not work with a USB-C to USB-C cable: the extractor most
+  likely lacks the 5.1 kOhm pull-down resistors on CC1 and CC2 (one per pin to
+  GND, never tie CC1 and CC2 together; SMD code 512). Look for unpopulated pads
+  next to the connector. Needs the extractor opened. Until then a USB-A to
+  USB-C cable should work. The stand is not affected as long as the port stays
+  where it is.
+
 ## Česky
 
 Stojánek na stůl pro odsávačku MECHANIC WindFlow X, tisk na 3D tiskárně.
@@ -172,6 +181,14 @@ Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
 `fan_d`, `fan_len`, `usb_z`; průměr hlavy
 rýhovaného šroubu `head_d`. Před tiskem ověřit vůli objímky (`sl_fit`) a
 stabilitu proti převržení.
+
+### Výhled
+
+- Napájení z USB-C nefunguje s kabelem USB-C na USB-C: odsávačce nejspíš
+  chybí rezistory 5,1 kOhm na pinech CC1 a CC2 (každý pin vlastní rezistor na
+  zem, CC1 a CC2 nikdy nespojovat; SMD s kódem 512). Hledat neosazená místa
+  u konektoru. Vyžaduje rozebrání odsávačky. Do té doby by měl fungovat kabel
+  USB-A na USB-C. Stojánku se to netýká, pokud port zůstane na stejném místě.
 
 ## License
 
