@@ -59,6 +59,10 @@ Bambu Lab printer; what helped or is recommended:
 
 - Layer height 0.2 mm: the bridges in the model (bolt holes, counterbores)
   are made for it (`layer_h`). No supports.
+- Sparse infill 15 % (the default): the base then weighs about 88 g, enough
+  for the close-to-the-work configuration without ballast (it needs at
+  least about 70 g). Do not go below about 10 % (about 80 g); the slicer
+  shows the weight after slicing.
 - Auxiliary part cooling fan 0 % in the PETG filament profile: with the fan
   on, the top face of the base came out rough and glossy on one side, most
   likely the side facing the fan (flow was calibrated, so it was not
@@ -217,6 +221,9 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
 
 - Výška vrstvy 0,2 mm: mosty v modelu (otvory pro šrouby, zahloubení) jsou
   na ni nastavené (`layer_h`). Bez podpěr.
+- Výplň 15 % (výchozí): podstava pak váží asi 88 g, což stačí pro
+  konfiguraci blízko práce bez zátěže (potřebuje aspoň asi 70 g). Nejít pod
+  asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování.
 - Pomocný ventilátor (Auxiliary part cooling fan) v profilu PETG na 0 %:
   se zapnutým ventilátorem vyšla horní plocha podstavy na jedné straně
   drsná a lesklá, nejspíš na straně k ventilátoru (průtok byl zkalibrovaný,
