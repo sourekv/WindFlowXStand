@@ -52,6 +52,25 @@ and must not reach the end of the 10 mm hole in the arm.
 | countersunk (`base_countersunk`) | M3x16 | M3x16 only | 2.7 mm (M3x14 only 0.7 mm: too short) |
 
 
+### Print settings (Bambu Studio, PETG)
+
+All parts in one filament, PETG (the sleeve walls have to flex). Tested on a
+Bambu Lab printer; what helped or is recommended:
+
+- Layer height 0.2 mm: the bridges in the model (bolt holes, counterbores)
+  are made for it (`layer_h`). No supports.
+- Auxiliary part cooling fan 0 % in the PETG filament profile: with the fan
+  on, the top face of the base came out rough and glossy on the side facing
+  the fan (flow was calibrated, so it was not over-extrusion).
+- Z hop when retract 0.4 mm (Printer settings, Extruder; type Slope or
+  Spiral) and "Avoid crossing walls" on: above the top face of the arm only
+  the contact ring and the foot flange still print, and without z hop the
+  nozzle drags over the finished face between them and tears it.
+- If PETG oozes a lot, increase the retraction slightly.
+- The bottom of the arm feet has a sharp bed edge (no chamfer, so the feet
+  sit straight in the sockets): if the first layer bulges out and the foot
+  goes into its socket stiffly, scrape the edge with a knife.
+
 ### Assembly
 
 1. Slide the sleeve onto the exhaust end of the extractor until both pins
@@ -189,6 +208,25 @@ dosáhnout na konec 10 mm hluboké díry ve stojně.
 | válcová hlava (`base_socket`) | M3x12 | M3x12 až M3x14 | 1,6 mm (M3x12) |
 | zapuštěná hlava (`base_countersunk`) | M3x16 | jen M3x16 | 2,7 mm (M3x14 jen 0,7 mm: krátký) |
 
+
+### Nastavení tisku (Bambu Studio, PETG)
+
+Všechny díly z jednoho filamentu, PETG (boky objímky musí pružit). Vyzkoušeno
+na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
+
+- Výška vrstvy 0,2 mm: mosty v modelu (otvory pro šrouby, zahloubení) jsou
+  na ni nastavené (`layer_h`). Bez podpěr.
+- Pomocný ventilátor (Auxiliary part cooling fan) v profilu PETG na 0 %:
+  se zapnutým ventilátorem vyšla horní plocha podstavy na straně
+  k ventilátoru drsná a lesklá (průtok byl zkalibrovaný, přetok to nebyl).
+- Z hop when retract 0,4 mm (nastavení tiskárny, Extruder; typ Slope nebo
+  Spiral) a zapnuté „Avoid crossing walls“: nad horní plochou ramene se už
+  tiskne jen přítlačný kroužek a zesílení patky a bez zvednutí tryska mezi
+  nimi přejíždí po hotové ploše a trhá ji.
+- Když PETG hodně vytéká, mírně zvětšit retrakci.
+- Spodek patek ramen má u podložky ostrou hranu (bez zkosení, aby stojny
+  stály v lůžkách rovně): když se první vrstva rozteče a patka jde do lůžka
+  ztuha, hranu seškrábnout nožem.
 
 ### Sestavení
 
