@@ -45,6 +45,28 @@ the nut in the arm foot by at least 1 mm and must not reach the end of the
 | socket head, slicer bridges: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | the same, plain | Bambu Studio / OrcaSlicer with "Bridge counterbore holes" on (`bridge_in_model = false`) |
 | countersunk: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | none (M3x14 too short) | 90° countersink | 45° overhang, prints as it is |
 
+Bridges over the counterbores: the bolt head bore is wider than the bolt
+hole, so the roof above it hangs in the air. The default variant has the
+bridges in the model: two layers that each span one direction, sized for
+`layer_h` (keep it equal to the slicer layer height). The `slicer_bridge`
+variant has a plain counterbore and leaves the bridges to the slicer: turn on
+its counterbore bridging option ("Bridge counterbore holes" in OrcaSlicer,
+counterbore hole bridging in Bambu Studio). Use it if the slicer bridges come
+out cleaner or you print with a layer height other than `layer_h`.
+
+Generating: `render.ps1` makes all variants into `output/` (run it after
+changing `stand.scad`). One part by hand in OpenSCAD (Customizer or
+command line):
+
+```powershell
+& "C:\Program Files\OpenSCAD\openscad.exe" -o base.stl -D 'part="base"' -D 'head_type="countersunk"' stand.scad
+```
+
+`part` = `base` or `print_all`; `head_type` = `socket` or `countersunk`;
+add `-D bridge_in_model=false` for the slicer bridge variant (socket head
+only), and `-D layer_h=0.16` for another layer height. In Windows PowerShell
+5.1 write the quotes as `'part=\"base\"'`.
+
 Other hardware: 4x M3 square nut (DIN 562); 2x low square nut M4 (DIN 562)
 for the sleeve; 2x knurled thumb screw M4 x 16 (included with the
 extractor); optionally 4 stick-on rubber feet (10 mm).
@@ -202,6 +224,28 @@ stojně.
 | válcová hlava (výchozí): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 krátký) | válcové 6,4 mm, hloubka 3,2 mm | dvě vrstvy mostů v modelu nad otvorem pro hlavu (`layer_h` = výška vrstvy ve sliceru) |
 | válcová hlava, mosty ze sliceru: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | totéž, obyčejné | Bambu Studio / OrcaSlicer se zapnutou volbou „Bridge counterbore holes“ (`bridge_in_model = false`) |
 | zapuštěná hlava: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | žádný (M3x14 krátký) | kuželové 90° | převis 45°, tiskne se tak, jak je |
+
+Mosty nad zahloubeními: otvor pro hlavu šroubu je širší než otvor pro šroub,
+takže strop nad ním visí ve vzduchu. Výchozí varianta má mosty přímo v
+modelu: dvě vrstvy, každá přemosťuje jedním směrem, nastavené na `layer_h`
+(musí odpovídat výšce vrstvy ve sliceru). Varianta `slicer_bridge` má obyčejné
+zahloubení a mosty nechává na sliceru: zapnout v něm volbu pro přemostění
+zahloubených otvorů („Bridge counterbore holes“ v OrcaSliceru, counterbore
+hole bridging v Bambu Studiu). Hodí se, když slicer dělá mosty čistší, nebo
+když tisknete s jinou výškou vrstvy než `layer_h`.
+
+Generování: `render.ps1` vytvoří všechny varianty do `output/` (spustit po
+každé změně `stand.scad`). Jeden díl ručně v OpenSCADu (Customizer nebo
+příkazová řádka):
+
+```powershell
+& "C:\Program Files\OpenSCAD\openscad.exe" -o base.stl -D 'part="base"' -D 'head_type="countersunk"' stand.scad
+```
+
+`part` = `base` nebo `print_all`; `head_type` = `socket` nebo `countersunk`;
+pro variantu s mosty ze sliceru přidat `-D bridge_in_model=false` (jen
+válcová hlava) a pro jinou výšku vrstvy `-D layer_h=0.16`. Ve Windows
+PowerShellu 5.1 psát uvozovky jako `'part=\"base\"'`.
 
 Další spojovací materiál: 4x čtvercová matice M3 (DIN 562); 2x nízká čtvercová
 matice M4 (DIN 562) do objímky; 2x rýhovaný šroub M4 x 16 (přiložený
