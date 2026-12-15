@@ -78,7 +78,6 @@ of two halves bolted together.
   project (`..\OpenscadPrintLib`) and add the folder that holds it to `OPENSCADPATH`
   (see its README).
 - `render.ps1` – renders the STLs and preview images into `output/`.
-- `questionnaire/index.html` – measuring sheet with drawings.
 
 ### Status
 
@@ -194,7 +193,6 @@ polovin sešroubovaných k sobě.
   tohoto projektu (`..\OpenscadPrintLib`) a složku, ve které leží, přidejte do
   `OPENSCADPATH` (viz její README).
 - `render.ps1` – vytvoří STL a náhledy do `output/`.
-- `questionnaire/index.html` – měřicí list s výkresy.
 
 ### Stav
 
