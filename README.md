@@ -221,9 +221,9 @@ stojně.
 
 | Varianta (soubory) | Šroub (4x) | Vejde se i | Zahloubení zespodu | Tisk |
 |---|---|---|---|---|
-| válcová hlava (výchozí): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 krátký) | válcové 6,4 mm, hloubka 3,2 mm | dvě vrstvy mostů v modelu nad otvorem pro hlavu (`layer_h` = výška vrstvy ve sliceru) |
+| válcová hlava (výchozí): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 není dost dlouhý) | válcové 6,4 mm, hloubka 3,2 mm | dvě vrstvy mostů v modelu nad otvorem pro hlavu (`layer_h` = výška vrstvy ve sliceru) |
 | válcová hlava, mosty ze sliceru: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | totéž, obyčejné | Bambu Studio / OrcaSlicer se zapnutou volbou „Bridge counterbore holes“ (`bridge_in_model = false`) |
-| zapuštěná hlava: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | žádný (M3x14 krátký) | kuželové 90° | převis 45°, tiskne se tak, jak je |
+| zapuštěná hlava: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | žádný (M3x14 není dost dlouhý) | kuželové 90° | převis 45°, tiskne se tak, jak je |
 
 Mosty nad zahloubeními: otvor pro hlavu šroubu je širší než otvor pro šroub,
 takže strop nad ním visí ve vzduchu. Výchozí varianta má mosty přímo v
