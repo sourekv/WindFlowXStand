@@ -22,35 +22,32 @@ flat faces, 45° chamfers, cut corners, an octagonal base and grille-like groove
 
 | File | Print |
 |---|---|
-| `output/base_socket.stl` | flat on the bed; counterbores for socket head bolts |
-| `output/base_countersunk.stl` | the same with 90° countersinks for countersunk bolts |
+| base: one of the variants below | flat on the bed |
 | `output/arm_right.stl` | lying on its flat outer face (layers run along the arm, nut pockets open upward) |
 | `output/arm_left.stl` | the same, mirrored |
 | `output/sleeve.stl` | standing on the exhaust end (walls vertical, nut slots open on the bed, pins with 45° cones); print in PETG, the walls have to flex |
-| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 238 x 228 mm |
-| `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | the same with plain counterbores, for OrcaSlicer / Bambu Studio with "Bridge counterbore holes" turned on |
+| `output/print_all_<variant>.stl` | all four parts on one plate in print orientation, 238 x 228 mm |
 
-No supports: the counterbores under the base print with two bridge layers
-above the bolt head bore (set `layer_h` to the slicer layer height, default
-0.2 mm). Printing in OrcaSlicer or Bambu Studio, you can set
-`bridge_in_model = false` for a plain counterbore and turn on the slicer
-setting "Bridge counterbore holes" instead. The M3 holes in the arms lie
-horizontally when printed: they are round with a short one-layer bridge on
-top (`bridged_hole`), so the bolts go in without drilling. Silver or aluminium-grey matte filament matches the extractor.
+The M3 holes in the arms lie horizontally when printed: they are round with a
+short one-layer bridge on top (`bridged_hole`), so the bolts go in without
+drilling. Silver or aluminium-grey matte filament matches the extractor.
 
-Hardware: 4x M3x12 socket head bolt (ISO 4762) or 4x M3x16 countersunk bolt
-(ISO 10642), matching the base variant; 4x M3 square nut (DIN 562);
-optionally 4 stick-on rubber feet (10 mm); 2x low square nut M4 (DIN 562) for
-the sleeve; 2x knurled thumb screw M4 x 16 (included with the extractor).
+### Base variants
 
-M3 bolt length: the bolt has to pass the nut in the arm foot by at least 1 mm
-and must not reach the end of the 10 mm hole in the arm.
+The arms are bolted to the base from below with M3 bolts; the base comes in
+three variants for two kinds of bolt head (`head_type`). The bolt has to pass
+the nut in the arm foot by at least 1 mm and must not reach the end of the
+10 mm hole in the arm.
 
-| Base variant | Recommended | Fits | Bolt end above the nut |
-|---|---|---|---|
-| socket head (`base_socket`) | M3x12 | M3x12 to M3x14 | 1.6 mm (M3x12) |
-| countersunk (`base_countersunk`) | M3x16 | M3x16 only | 2.7 mm (M3x14 only 0.7 mm: too short) |
+| Variant (files) | Bolt (4x) | Also fits | Recess from below | Printing |
+|---|---|---|---|---|
+| socket head (default): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 too short) | counterbore 6.4 mm, 3.2 mm deep | two bridge layers in the model above the head bore (`layer_h` = slicer layer height) |
+| socket head, slicer bridges: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | the same, plain | Bambu Studio / OrcaSlicer with "Bridge counterbore holes" on (`bridge_in_model = false`) |
+| countersunk: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | none (M3x14 too short) | 90° countersink | 45° overhang, prints as it is |
 
+Other hardware: 4x M3 square nut (DIN 562); 2x low square nut M4 (DIN 562)
+for the sleeve; 2x knurled thumb screw M4 x 16 (included with the
+extractor); optionally 4 stick-on rubber feet (10 mm).
 
 ### Print settings (Bambu Studio, PETG)
 
@@ -139,8 +136,8 @@ Tested: the whole stand printed in PETG and assembled; the sleeve without
 tongue slots (`tongue_len = 0`) fits, the USB-C plug goes in at full tilt.
 Changed since, not printed yet: square-edged foot bottom (the arms stood
 slightly askew in the sockets) and the arm bolts moved from -4 to -14 mm.
-A base printed before needs a hole at -14 mm: drill 3.2 mm, counterbore
-6.4 mm, 3.2 mm deep from below. Still to check: tipping stability in the
+A base printed before needs a hole at -14 mm on each side: drill 3.2 mm,
+then from below the recess of its variant (see Base variants). Still to check: tipping stability in the
 close-to-the-work configuration in practice (by calculation it holds
 without ballast).
 
@@ -183,36 +180,32 @@ a drážky jako mřížka výfuku.
 
 | Soubor | Tisk |
 |---|---|
-| `output/base_socket.stl` | naplocho na podložku; válcová zahloubení pro šrouby s válcovou hlavou |
-| `output/base_countersunk.stl` | totéž s kuželovými zahloubeními 90° pro šrouby se zapuštěnou hlavou |
+| podstava: jedna z variant níže | naplocho na podložku |
 | `output/arm_right.stl` | naležato na rovné vnější ploše (vrstvy po délce stojny, kapsy na matice nahoru) |
 | `output/arm_left.stl` | totéž, zrcadlově |
 | `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, zářezy na matice otevřené na podložku, výstupky s kužely 45°); tisknout z PETG, boky musí pružit |
-| `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 238 x 228 mm |
-| `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
+| `output/print_all_<varianta>.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 238 x 228 mm |
 
-Bez podpěr: válcová zahloubení ve spodku základny se tisknou se dvěma vrstvami mostů
-nad otvorem pro hlavu šroubu (`layer_h` nastavte na výšku vrstvy ve sliceru,
-výchozí 0,2 mm). Při tisku v OrcaSliceru nebo Bambu Studiu můžete nastavit
-`bridge_in_model = false` pro obyčejné válcové zahloubení a místo toho zapnout ve
-sliceru volbu „Bridge counterbore holes“. Otvory M3 ve stojnách leží při
-tisku vodorovně: jsou kulaté s krátkým mostem přes jednu vrstvu nahoře
-(`bridged_hole`), takže šrouby projdou bez vrtání. K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
+Otvory M3 ve stojnách leží při tisku vodorovně: jsou kulaté s krátkým mostem
+přes jednu vrstvu nahoře (`bridged_hole`), takže šrouby projdou bez vrtání.
+K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 
-Spojovací materiál: 4x šroub M3x12 s válcovou hlavou (ISO 4762) nebo 4x šroub
-M3x16 se zapuštěnou hlavou (ISO 10642), podle varianty základny; 4x čtvercová
-matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm); 2x nízká
-čtvercová matice M4 (DIN 562) do objímky; 2x rýhovaný šroub M4 x 16
-(přiložený k odsávačce).
+### Varianty podstavy
 
-Délka šroubů M3: šroub musí projít maticí v patě stojny aspoň o 1 mm a nesmí
-dosáhnout na konec 10 mm hluboké díry ve stojně.
+Stojny se k podstavě přišroubují zespodu šrouby M3; podstava je ve třech
+variantách pro dva druhy hlavy šroubu (`head_type`). Šroub musí projít maticí
+v patě stojny aspoň o 1 mm a nesmí dosáhnout na konec 10 mm hluboké díry ve
+stojně.
 
-| Varianta základny | Doporučeno | Vejde se | Konec šroubu nad maticí |
-|---|---|---|---|
-| válcová hlava (`base_socket`) | M3x12 | M3x12 až M3x14 | 1,6 mm (M3x12) |
-| zapuštěná hlava (`base_countersunk`) | M3x16 | jen M3x16 | 2,7 mm (M3x14 jen 0,7 mm: krátký) |
+| Varianta (soubory) | Šroub (4x) | Vejde se i | Zahloubení zespodu | Tisk |
+|---|---|---|---|---|
+| válcová hlava (výchozí): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 krátký) | válcové 6,4 mm, hloubka 3,2 mm | dvě vrstvy mostů v modelu nad otvorem pro hlavu (`layer_h` = výška vrstvy ve sliceru) |
+| válcová hlava, mosty ze sliceru: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | totéž, obyčejné | Bambu Studio / OrcaSlicer se zapnutou volbou „Bridge counterbore holes“ (`bridge_in_model = false`) |
+| zapuštěná hlava: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | žádný (M3x14 krátký) | kuželové 90° | převis 45°, tiskne se tak, jak je |
 
+Další spojovací materiál: 4x čtvercová matice M3 (DIN 562); 2x nízká čtvercová
+matice M4 (DIN 562) do objímky; 2x rýhovaný šroub M4 x 16 (přiložený
+k odsávačce); případně 4 samolepicí gumové nožičky (10 mm).
 
 ### Nastavení tisku (Bambu Studio, PETG)
 
@@ -297,8 +290,8 @@ Vyzkoušeno: celý stojánek vytištěný z PETG a sestavený; objímka bez zá�
 jazýčků (`tongue_len = 0`) sedí, konektor USB-C jde zasunout i při plném
 náklonu. Od té doby změněno, zatím nevytištěno: spodek patky bez zkosení
 (stojny stály v lůžkách mírně nakřivo) a šrouby patky přesunuté z -4 na
--14 mm. Dříve vytištěná podstava potřebuje díru -14 mm: vrták 3,2 mm, zespodu
-válcové zahloubení 6,4 mm do hloubky 3,2 mm. Zbývá v praxi ověřit stabilitu
+-14 mm. Dříve vytištěná podstava potřebuje na každé straně díru -14 mm: vrták
+3,2 mm, zespodu zahloubení podle varianty (viz Varianty podstavy). Zbývá v praxi ověřit stabilitu
 v konfiguraci blízko práce (výpočtem drží bez zátěže).
 
 ### Výhled
