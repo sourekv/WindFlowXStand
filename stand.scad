@@ -111,7 +111,7 @@ nut_size   = "M3";     // square nut DIN 562 in the arm feet (library nut_dims: 
 nut_z      = 4.5;      // nut centre above the arm bottom
 bolt_depth = 10;       // M3 hole depth into the arm
 // bolt head: socket = cylinder head M3x12 (ISO 4762) in a counterbore,
-//            countersunk = M3x14 (ISO 10642) in a 90-degree countersink
+//            countersunk = M3x16 (ISO 10642) in a 90-degree countersink
 head_type  = "socket"; // [socket, countersunk]
 cb_d       = 6.4;      // counterbore for the socket head, from below the base
 cb_h       = 3.2;      // keep a multiple of layer_h (bridge layers sit above it)
@@ -296,7 +296,7 @@ module hardware() {
     color("dimgray") for (s = [-1, 1]) mirror([0, s < 0 ? 1 : 0, 0]) for (x = bolt_x) {
         if (head_type == "countersunk") {
             translate([x, bolt_y, -pivot_h + cs_sink]) cylinder(d1 = 6, d2 = 3, h = 1.5);
-            translate([x, bolt_y, -pivot_h + cs_sink]) cylinder(d = 3, h = 14);
+            translate([x, bolt_y, -pivot_h + cs_sink]) cylinder(d = 3, h = 16);
         } else {
             translate([x, bolt_y, -pivot_h + cb_h - 3]) cylinder(d = 5.5, h = 3);
             translate([x, bolt_y, -pivot_h + cb_h]) cylinder(d = 3, h = 12);

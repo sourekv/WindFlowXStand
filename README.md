@@ -38,10 +38,19 @@ setting "Bridge counterbore holes" instead. The M3 holes in the arms lie
 horizontally when printed: they are round with a short one-layer bridge on
 top (`bridged_hole`), so the bolts go in without drilling. Silver or aluminium-grey matte filament matches the extractor.
 
-Hardware: 4x M3x12 socket head bolt (ISO 4762) or 4x M3x14 countersunk bolt
+Hardware: 4x M3x12 socket head bolt (ISO 4762) or 4x M3x16 countersunk bolt
 (ISO 10642), matching the base variant; 4x M3 square nut (DIN 562);
 optionally 4 stick-on rubber feet (10 mm); 2x low square nut M4 (DIN 562) for
-the sleeve.
+the sleeve; 2x knurled thumb screw M4 x 16 (included with the extractor).
+
+M3 bolt length: the bolt has to pass the nut in the arm foot by at least 1 mm
+and must not reach the end of the 10 mm hole in the arm.
+
+| Base variant | Recommended | Fits | Bolt end above the nut |
+|---|---|---|---|
+| socket head (`base_socket`) | M3x12 | M3x12 to M3x14 | 1.6 mm (M3x12) |
+| countersunk (`base_countersunk`) | M3x16 | M3x16 only | 2.7 mm (M3x14 only 0.7 mm: too short) |
+
 
 ### Assembly
 
@@ -146,9 +155,19 @@ tisku vodorovně: jsou kulaté s krátkým mostem přes jednu vrstvu nahoře
 (`bridged_hole`), takže šrouby projdou bez vrtání. K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 
 Spojovací materiál: 4x šroub M3x12 s válcovou hlavou (ISO 4762) nebo 4x šroub
-M3x14 se zapuštěnou hlavou (ISO 10642), podle varianty základny; 4x čtvercová
+M3x16 se zapuštěnou hlavou (ISO 10642), podle varianty základny; 4x čtvercová
 matice M3 (DIN 562); případně 4 samolepicí gumové nožičky (10 mm); 2x nízká
-čtvercová matice M4 (DIN 562) do objímky.
+čtvercová matice M4 (DIN 562) do objímky; 2x rýhovaný šroub M4 x 16
+(přiložený k odsávačce).
+
+Délka šroubů M3: šroub musí projít maticí v patě stojny aspoň o 1 mm a nesmí
+dosáhnout na konec 10 mm hluboké díry ve stojně.
+
+| Varianta základny | Doporučeno | Vejde se | Konec šroubu nad maticí |
+|---|---|---|---|
+| válcová hlava (`base_socket`) | M3x12 | M3x12 až M3x14 | 1,6 mm (M3x12) |
+| zapuštěná hlava (`base_countersunk`) | M3x16 | jen M3x16 | 2,7 mm (M3x14 jen 0,7 mm: krátký) |
+
 
 ### Sestavení
 
