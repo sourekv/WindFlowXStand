@@ -60,8 +60,9 @@ Bambu Lab printer; what helped or is recommended:
 - Layer height 0.2 mm: the bridges in the model (bolt holes, counterbores)
   are made for it (`layer_h`). No supports.
 - Auxiliary part cooling fan 0 % in the PETG filament profile: with the fan
-  on, the top face of the base came out rough and glossy on the side facing
-  the fan (flow was calibrated, so it was not over-extrusion).
+  on, the top face of the base came out rough and glossy on one side, most
+  likely the side facing the fan (flow was calibrated, so it was not
+  over-extrusion; not yet confirmed by a print with the fan off).
 - Z hop when retract 0.4 mm (Printer settings, Extruder; type Slope or
   Spiral) and "Avoid crossing walls" on: above the top face of the arm only
   the contact ring and the foot flange still print, and without z hop the
@@ -217,8 +218,9 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
 - Výška vrstvy 0,2 mm: mosty v modelu (otvory pro šrouby, zahloubení) jsou
   na ni nastavené (`layer_h`). Bez podpěr.
 - Pomocný ventilátor (Auxiliary part cooling fan) v profilu PETG na 0 %:
-  se zapnutým ventilátorem vyšla horní plocha podstavy na straně
-  k ventilátoru drsná a lesklá (průtok byl zkalibrovaný, přetok to nebyl).
+  se zapnutým ventilátorem vyšla horní plocha podstavy na jedné straně
+  drsná a lesklá, nejspíš na straně k ventilátoru (průtok byl zkalibrovaný,
+  přetok to nebyl; tiskem s vypnutým ventilátorem zatím neověřeno).
 - Z hop when retract 0,4 mm (nastavení tiskárny, Extruder; typ Slope nebo
   Spiral) a zapnuté „Avoid crossing walls“: nad horní plochou ramene se už
   tiskne jen přítlačný kroužek a zesílení patky a bez zvednutí tryska mezi
