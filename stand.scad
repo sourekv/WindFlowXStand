@@ -77,7 +77,7 @@ sl_wall    = 2.4;      // wall thickness (also the tongue thickness, it has to f
 // back: flexible tongue with the pin that snaps into the extractor hole
 tongue_w   = 12;       // tongue width around the pin
 slot_w     = 1.2;      // slots on both sides of the tongue, open at the exhaust end
-tongue_len = 0;        // tongue length from the exhaust end (longer = softer; keep below sl_len); 0 = no tongues, the whole sleeve flexes
+tongue_len = 0;        // 0 = no tongues (the whole wall flexes), else min 10, max 25 (sl_len - 2); below 14 too stiff for PETG
 pin_h      = 1.2;      // pin height into the hole (the tongue flexes this far when sliding on)
 pin_d      = hole_d - 0.2;
 // front: nut boss = tilt pivot
