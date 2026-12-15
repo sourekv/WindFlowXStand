@@ -50,8 +50,8 @@ hole, so the roof above it hangs in the air. The default variant has the
 bridges in the model: two layers that each span one direction, sized for
 `layer_h` (keep it equal to the slicer layer height). The `slicer_bridge`
 variant has a plain counterbore and leaves the bridges to the slicer: turn on
-its counterbore bridging option ("Bridge counterbore holes" in OrcaSlicer,
-counterbore hole bridging in Bambu Studio). Use it if the slicer bridges come
+its option "Bridge counterbore holes" (Bambu Studio: Quality, Advanced;
+OrcaSlicer has the same name). Use it if the slicer bridges come
 out cleaner or you print with a layer height other than `layer_h`.
 
 Generating: `render.ps1` makes all variants into `output/` (run it after
@@ -230,8 +230,8 @@ takže strop nad ním visí ve vzduchu. Výchozí varianta má mosty přímo v
 modelu: dvě vrstvy, každá přemosťuje jedním směrem, nastavené na `layer_h`
 (musí odpovídat výšce vrstvy ve sliceru). Varianta `slicer_bridge` má obyčejné
 zahloubení a mosty nechává na sliceru: zapnout v něm volbu pro přemostění
-zahloubených otvorů („Bridge counterbore holes“ v OrcaSliceru, counterbore
-hole bridging v Bambu Studiu). Hodí se, když slicer dělá mosty čistší, nebo
+zahloubených otvorů „Bridge counterbore holes“ (Bambu Studio: Quality,
+Advanced; OrcaSlicer má stejný název). Hodí se, když slicer dělá mosty čistší, nebo
 když tisknete s jinou výškou vrstvy než `layer_h`.
 
 Generování: `render.ps1` vytvoří všechny varianty do `output/` (spustit po
