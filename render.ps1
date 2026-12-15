@@ -27,8 +27,8 @@ foreach ($h in "socket", "countersunk") {
 # plain counterbores for slicers that bridge them ("Bridge counterbore holes" in OrcaSlicer / Bambu Studio)
 Invoke-Scad @("-o", (Join-Path $out "base_socket_slicer_bridge.stl"), "-D", 'part="base"', "-D", 'head_type="socket"', "-D", "bridge_in_model=false", $src)
 Invoke-Scad @("-o", (Join-Path $out "print_all_socket_slicer_bridge.stl"), "-D", 'part="print_all"', "-D", 'head_type="socket"', "-D", "bridge_in_model=false", $src)
-# stand.stl next to stand.scad: all parts with the default settings, binary STL
-Invoke-Scad @("-o", (Join-Path $PSScriptRoot "stand.stl"), "--export-format", "binstl", "-D", 'part="print_all"', $src)
+# output/stand.stl: all parts on one plate with the default settings, binary STL (smaller)
+Invoke-Scad @("-o", (Join-Path $out "stand.stl"), "--export-format", "binstl", "-D", 'part="print_all"', $src)
 Invoke-Scad (@("-o", (Join-Path $out "preview_assembly.png"), "-D", 'part="assembly"') + $img + @("--camera=0,0,0,62,0,38,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_parts.png"), "-D", 'part="arms"') + $img + @("--camera=0,0,0,62,0,38,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_side_down.png"), "-D", 'part="assembly"', "-D", "tilt=30") + $img + @("--camera=0,0,0,90,0,0,0", "--projection=ortho", $src))
