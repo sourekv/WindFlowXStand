@@ -28,7 +28,6 @@ flat faces, 45° chamfers, cut corners, an octagonal base and grille-like groove
 | `output/arm_left.stl` | the same, mirrored |
 | `output/sleeve.stl` | standing on the exhaust end (walls vertical, nut slots open on the bed, pins with 45° cones); print in PETG, the walls have to flex |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | all four parts on one plate in print orientation, 238 x 228 mm |
-| `output/stand.stl` | the same as `print_all_socket.stl` as a binary STL (smaller file) |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | the same with plain counterbores, for OrcaSlicer / Bambu Studio with "Bridge counterbore holes" turned on |
 
 No supports: the counterbores under the base print with two bridge layers
@@ -163,7 +162,6 @@ a drážky jako mřížka výfuku.
 | `output/arm_left.stl` | totéž, zrcadlově |
 | `output/sleeve.stl` | nastojato na zadním konci (stěny svisle, zářezy na matice otevřené na podložku, výstupky s kužely 45°); tisknout z PETG, boky musí pružit |
 | `output/print_all_socket.stl`, `output/print_all_countersunk.stl` | všechny čtyři díly na jedné podložce v orientaci pro tisk, 238 x 228 mm |
-| `output/stand.stl` | totéž co `print_all_socket.stl` jako binární STL (menší soubor) |
 | `output/base_socket_slicer_bridge.stl`, `output/print_all_socket_slicer_bridge.stl` | totéž s obyčejným válcovým zahloubením, pro OrcaSlicer / Bambu Studio se zapnutou volbou „Bridge counterbore holes“ |
 
 Bez podpěr: válcová zahloubení ve spodku základny se tisknou se dvěma vrstvami mostů
