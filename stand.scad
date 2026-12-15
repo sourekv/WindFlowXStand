@@ -207,6 +207,11 @@ module arm_r() {
                 multmatrix([[1, 0, 0, 0], [0, 1, -1, sh_h - taper_k], [0, 1, 0, 0], [0, 0, 0, 1]])
                     chamfered_extrude(sh_h, ch, 0) arm_2d();
             }
+            // foot bottom without the edge chamfer: the straight foot faces have to
+            // touch the socket walls (socket_d < ch would leave the arm free to lean);
+            // in plan the corners keep the chamfer of the vertical edges
+            translate([foot_back, foot_y0, arm_bot]) linear_extrude(height = max(ch, socket_d))
+                chamfered_rect([foot_front - foot_back, inner/2 + arm_t - foot_y0], ch);
             // contact ring on the inner face, chamfered edge
             translate([0, inner/2 + eps, 0]) rotate([90, 0, 0]) difference() {
                 cylinder(d1 = ring_od, d2 = ring_od - 2*ring_h*0.8, h = ring_h + 2*eps);
