@@ -92,6 +92,14 @@ tipping stability.
 
 ### Possible changes
 
+- Alternative sleeve (not made): the exhaust end of the extractor is slanted
+  at the top, so the sleeve sticks out past it there. Cut a wedge off the back
+  end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
+  pins at 21.4 mm stay untouched) and print the sleeve front end down without
+  supports. For that the nut bosses get a 45° point on their front side
+  instead of the half circle (position, bolt hole and nut slot stay), and the
+  one-layer bridge of the M4 bolt hole moves to the exhaust side. The nut
+  slot then opens upward.
 - USB-C power does not work with a USB-C to USB-C cable: the extractor most
   likely lacks the 5.1 kOhm pull-down resistors on CC1 and CC2 (one per pin to
   GND, never tie CC1 and CC2 together; SMD code 512). Look for unpopulated pads
@@ -189,6 +197,13 @@ stabilitu proti převržení.
 
 ### Výhled
 
+- Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
+  šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
+  (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm
+  zůstanou) a objímku tisknout předním koncem dolů bez podpěr. Nálitky na
+  matice k tomu dostanou na přední straně místo půlkruhu špičku 45° (poloha,
+  otvor i zářez na matici zůstanou) a most z jedné vrstvy v otvoru pro šroub
+  M4 se přesune na stranu k výfuku. Zářez na matici se pak otevře nahoru.
 - Napájení z USB-C nefunguje s kabelem USB-C na USB-C: odsávačce nejspíš
   chybí rezistory 5,1 kOhm na pinech CC1 a CC2 (každý pin vlastní rezistor na
   zem, CC1 a CC2 nikdy nespojovat; SMD s kódem 512). Hledat neosazená místa
