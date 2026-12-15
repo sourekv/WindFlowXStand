@@ -78,8 +78,10 @@ the foot centre, so each arm fits its socket either way round.
 2. **Close to the work:** each arm turned 180° and put into the opposite
    socket, the extractor hung in turned round. The pivot is then 16 mm from
    the edge it blows over, so the extractor gets right up to the work. Its
-   centre of gravity is past that edge: put ballast on the long end of the
-   base (amount not worked out yet).
+   centre of gravity is then up to about 37 mm past that edge (full tilt,
+   extractor with sleeve 108 g). The printed base (88 g, its centre 84.5 mm
+   from the edge) holds it with a margin of about 1.9 without ballast; it
+   needs at least about 70 g for a margin of 1.5.
 
 ### Files
 
@@ -115,7 +117,8 @@ Changed since, not printed yet: square-edged foot bottom (the arms stood
 slightly askew in the sockets) and the arm bolts moved from -4 to -14 mm.
 A base printed before needs a hole at -14 mm: drill 3.2 mm, counterbore
 6.4 mm, 3.2 mm deep from below. Still to check: tipping stability in the
-close-to-the-work configuration.
+close-to-the-work configuration in practice (by calculation it holds
+without ballast).
 
 ### Possible changes
 
@@ -212,8 +215,9 @@ středu patky, takže stojna sedí v lůžku v obou směrech.
 2. **Blízko práce:** každá stojna otočená o 180° a vložená do protějšího
    lůžka, odsávačka zavěšená obráceně. Osa náklonu je pak 16 mm od okraje,
    přes který odsávačka fouká, takže se dostane až k práci. Její těžiště je
-   za tímto okrajem: na dlouhý konec podstavy dejte zátěž (kolik, zatím
-   nespočítáno).
+   pak až asi 37 mm za tímto okrajem (plný náklon, odsávačka s objímkou
+   108 g). Vytištěná podstava (88 g, její střed 84,5 mm od okraje) ji udrží
+   s rezervou asi 1,9 bez zátěže; pro rezervu 1,5 musí vážit aspoň asi 70 g.
 
 ### Soubory
 
@@ -247,8 +251,8 @@ jazýčků (`tongue_len = 0`) sedí, konektor USB-C jde zasunout i při plném
 náklonu. Od té doby změněno, zatím nevytištěno: spodek patky bez zkosení
 (stojny stály v lůžkách mírně nakřivo) a šrouby patky přesunuté z -4 na
 -14 mm. Dříve vytištěná podstava potřebuje díru -14 mm: vrták 3,2 mm, zespodu
-válcové zahloubení 6,4 mm do hloubky 3,2 mm. Zbývá ověřit stabilitu
-v konfiguraci blízko práce.
+válcové zahloubení 6,4 mm do hloubky 3,2 mm. Zbývá v praxi ověřit stabilitu
+v konfiguraci blízko práce (výpočtem drží bez zátěže).
 
 ### Výhled
 
