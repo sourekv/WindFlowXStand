@@ -271,8 +271,8 @@ v konfiguraci blízko práce (výpočtem drží bez zátěže).
 
 ## License
 
-CC BY-SA 4.0 for the whole project (model, STL, previews, documentation), see [LICENSE](LICENSE).
-CC BY-SA 4.0 pro celý projekt (model, STL, náhledy, dokumentace), viz [LICENSE](LICENSE).
+CC BY-NC-SA 4.0 (no commercial use) for the whole project (model, STL, previews, documentation), see [LICENSE](LICENSE).
+CC BY-NC-SA 4.0 (bez komerčního využití) pro celý projekt (model, STL, náhledy, dokumentace), viz [LICENSE](LICENSE).
 The library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib) keeps its own MIT License. / Knihovna OpenscadPrintLib má vlastní licenci MIT.
 
 ## AI Disclosure
