@@ -67,6 +67,20 @@ and must not reach the end of the 10 mm hole in the arm.
 If the one-piece sleeve cracks when sliding on, the fallback is a sleeve made
 of two halves bolted together.
 
+### Configurations
+
+The same parts go together in two ways; the arm bolts are symmetric about
+the foot centre, so each arm fits its socket either way round.
+
+1. **Standard:** as in the previews. The pivot is 74 mm from the back edge
+   and 95 mm from the front edge of the base; the base keeps the extractor
+   from tipping over without extra weight.
+2. **Close to the work:** each arm turned 180° and put into the opposite
+   socket, the extractor hung in turned round. The pivot is then 16 mm from
+   the edge it blows over, so the extractor gets right up to the work. Its
+   centre of gravity is past that edge: put ballast on the long end of the
+   base (amount not worked out yet).
+
 ### Files
 
 - `stand.scad` – parametric model (OpenSCAD 2021.01). In the Customizer:
@@ -93,10 +107,15 @@ The plug collision check
 
 Still estimates (they only shape the preview of the extractor): `fan_angle`,
 `fan_face`, `fan_d`, `fan_len`, `usb_z`; the
-thumb screw head diameter `head_d`. The sleeve was test printed in PETG
-(commit c6dad8f) and fits well. The sleeve walls flex enough on their own, so
-the tongue slots were dropped (`tongue_len = 0`); not yet printed without them. Still to check: the
-tipping stability.
+thumb screw head diameter `head_d`.
+
+Tested: the whole stand printed in PETG and assembled; the sleeve without
+tongue slots (`tongue_len = 0`) fits, the USB-C plug goes in at full tilt.
+Changed since, not printed yet: square-edged foot bottom (the arms stood
+slightly askew in the sockets) and the arm bolts moved from -4 to -14 mm.
+A base printed before needs a hole at -14 mm: drill 3.2 mm, counterbore
+6.4 mm, 3.2 mm deep from below. Still to check: tipping stability in the
+close-to-the-work configuration.
 
 ### Possible changes
 
@@ -182,6 +201,20 @@ dosáhnout na konec 10 mm hluboké díry ve stojně.
 Kdyby jednodílná objímka při nasouvání praskla, náhradou bude objímka ze dvou
 polovin sešroubovaných k sobě.
 
+### Konfigurace
+
+Stejné díly jdou sestavit dvěma způsoby; šrouby patky jsou souměrné kolem
+středu patky, takže stojna sedí v lůžku v obou směrech.
+
+1. **Základní:** jako na náhledech. Osa náklonu je 74 mm od zadního a 95 mm
+   od předního okraje podstavy; podstava drží odsávačku proti převržení bez
+   další zátěže.
+2. **Blízko práce:** každá stojna otočená o 180° a vložená do protějšího
+   lůžka, odsávačka zavěšená obráceně. Osa náklonu je pak 16 mm od okraje,
+   přes který odsávačka fouká, takže se dostane až k práci. Její těžiště je
+   za tímto okrajem: na dlouhý konec podstavy dejte zátěž (kolik, zatím
+   nespočítáno).
+
 ### Soubory
 
 - `stand.scad` – parametrický model (OpenSCAD 2021.01). V Customizeru:
@@ -207,10 +240,15 @@ prázdná.
 
 Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
 `fan_d`, `fan_len`, `usb_z`; průměr hlavy
-rýhovaného šroubu `head_d`. Objímka je vyzkoušená (tisk z PETG, commit
-c6dad8f), sedí dobře. Celý rámeček objímky pruží dost, proto byly
-zářezy jazýčků zrušeny (`tongue_len = 0`); bez nich zatím vytištěná není. Zbývá ověřit
-stabilitu proti převržení.
+rýhovaného šroubu `head_d`.
+
+Vyzkoušeno: celý stojánek vytištěný z PETG a sestavený; objímka bez zářezů
+jazýčků (`tongue_len = 0`) sedí, konektor USB-C jde zasunout i při plném
+náklonu. Od té doby změněno, zatím nevytištěno: spodek patky bez zkosení
+(stojny stály v lůžkách mírně nakřivo) a šrouby patky přesunuté z -4 na
+-14 mm. Dříve vytištěná podstava potřebuje díru -14 mm: vrták 3,2 mm, zespodu
+válcové zahloubení 6,4 mm do hloubky 3,2 mm. Zbývá ověřit stabilitu
+v konfiguraci blízko práce.
 
 ### Výhled
 

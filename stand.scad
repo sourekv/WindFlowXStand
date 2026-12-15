@@ -105,7 +105,8 @@ ring_h     = 1;        //   how far the ring stands out (the rest of the arm kee
 // ---------- arm to base joint: 2x M3 per arm, square nut in a pocket ----------
 foot_flange = 6;       // the arm foot thickens inward to hold the nuts
 flange_h   = 14;       // full-thickness height of the foot, then a 45-degree taper
-bolt_x     = [-44, -4];  // bolt positions along the foot (from the pivot)
+bolt_x     = [-44, -14]; // bolt positions along the foot (from the pivot), symmetric about the foot centre
+//   so the arms can also be mounted turned 180 degrees in the opposite sockets
 m3_d       = 3.4;      // M3 clearance hole
 nut_size   = "M3";     // square nut DIN 562 in the arm feet (library nut_dims: pocket 5.8 x 2.2, hole 3.4)
 nut_z      = 4.5;      // nut centre above the arm bottom
@@ -168,6 +169,7 @@ base_top = -pivot_h + base_t;
 arm_bot  = base_top - socket_d;                  // bottom of the arm feet
 foot_y0  = inner/2 - foot_flange;                // right arm foot spans y = foot_y0 .. inner/2 + arm_t
 bolt_y   = (foot_y0 + inner/2 + arm_t) / 2;      // bolts in the middle of the foot
+assert(abs(bolt_x[0] + bolt_x[1] - (foot_back + foot_front)) < 0.01, "arm bolts must be symmetric about the foot centre");
 
 // ---------- arm (side view in X-Z, extruded along Y) ----------
 module arm_2d() {
