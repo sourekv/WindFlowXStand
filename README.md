@@ -194,7 +194,7 @@ without ballast).
   likely lacks the 5.1 kOhm pull-down resistors on CC1 and CC2 (one per pin to
   GND, never tie CC1 and CC2 together; SMD code 512). Look for unpopulated pads
   next to the connector. Needs the extractor opened. Until then a USB-A to
-  USB-C cable should work. The stand is not affected as long as the port stays
+  USB-C cable or adapter works (tested with a USB-A to USB-C adapter). The stand is not affected as long as the port stays
   where it is.
 
 ## Česky
@@ -384,8 +384,8 @@ v konfiguraci blízko práce (výpočtem drží bez zátěže).
 - Napájení z USB-C nefunguje s kabelem USB-C na USB-C: odsávačce nejspíš
   chybí rezistory 5,1 kOhm na pinech CC1 a CC2 (každý pin vlastní rezistor na
   zem, CC1 a CC2 nikdy nespojovat; SMD s kódem 512). Hledat neosazená místa
-  u konektoru. Vyžaduje rozebrání odsávačky. Do té doby by měl fungovat kabel
-  USB-A na USB-C. Stojánku se to netýká, pokud port zůstane na stejném místě.
+  u konektoru. Vyžaduje rozebrání odsávačky. Do té doby funguje kabel nebo
+  adaptér USB-A na USB-C (vyzkoušeno s adaptérem USB-A na USB-C). Stojánku se to netýká, pokud port zůstane na stejném místě.
 
 ## License
 
