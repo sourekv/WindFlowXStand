@@ -98,7 +98,9 @@ Bambu Lab printer; what helped or is recommended:
   calibrated, auxiliary part cooling fan off). With the base turned 90° on
   the plate the defect was gone, so it depends on the direction the base
   lies on the printer (top layer direction or part cooling from one side of
-  the toolhead). Lay the base turned 90° from the default orientation.
+  the toolhead). This was on the printer used for testing; on another
+  printer the default orientation may be fine. If the top face comes out
+  rough on one side, try turning the base 90° on the plate.
 - Z hop when retract 0.4 mm (Printer settings, Extruder; type Slope or
   Spiral) and "Avoid crossing walls" on: above the top face of the arm only
   the contact ring and the foot flange still print, and without z hop the
@@ -289,8 +291,10 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
   a lesklá podél okraje a lůžek jen na jedné straně (průtok zkalibrovaný,
   pomocný ventilátor vypnutý). S podstavou otočenou na podložce o 90° vada
   zmizela, takže záleží na tom, jak podstava na tiskárně leží (směr horní
-  vrstvy nebo chlazení z jedné strany tiskové hlavy). Podstavu položit
-  otočenou o 90° proti výchozí orientaci.
+  vrstvy nebo chlazení z jedné strany tiskové hlavy). Platí to pro
+  tiskárnu, na které se zkoušelo; na jiné může být výchozí orientace v
+  pořádku. Když horní plocha vyjde na jedné straně drsná, zkuste podstavu
+  na podložce otočit o 90°.
 - Z hop when retract 0,4 mm (nastavení tiskárny, Extruder; typ Slope nebo
   Spiral) a zapnuté „Avoid crossing walls“: nad horní plochou ramene se už
   tiskne jen přítlačný kroužek a zesílení patky a bez zvednutí tryska mezi
