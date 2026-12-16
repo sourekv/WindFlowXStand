@@ -93,10 +93,14 @@ Bambu Lab printer; what helped or is recommended:
   shows the weight after slicing. Recommended for the close-to-the-work
   configuration: 20 to 25 % (about 96 to 103 g), a little more margin
   against a tug on the cable.
-- Auxiliary part cooling fan 0 % in the PETG filament profile: with the fan
-  on, the top face of the base came out rough and glossy on one side, most
-  likely the side facing the fan (flow was calibrated, so it was not
-  over-extrusion; not yet confirmed by a print with the fan off).
+- Rough top face of the base on one side (cause not known yet): the first
+  base came out rough and glossy along the edge and the sockets on one side
+  only. Flow was calibrated and the auxiliary part cooling fan was off (0 %,
+  the default in the Bambu PETG profile), so neither is the cause. Possible:
+  part cooling from one side of the toolhead, the top layer direction, or the
+  bed slightly higher there. Next print: note which side of the printer it
+  is on; if the rough side stays with the printer, it is the bed or the
+  toolhead.
 - Z hop when retract 0.4 mm (Printer settings, Extruder; type Slope or
   Spiral) and "Avoid crossing walls" on: above the top face of the arm only
   the contact ring and the foot flange still print, and without z hop the
@@ -285,10 +289,14 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
   asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování. Doporučení pro
   konfiguraci blízko práce: 20 až 25 % (asi 96 až 103 g), o něco větší
   rezerva proti zatažení za kabel.
-- Pomocný ventilátor (Auxiliary part cooling fan) v profilu PETG na 0 %:
-  se zapnutým ventilátorem vyšla horní plocha podstavy na jedné straně
-  drsná a lesklá, nejspíš na straně k ventilátoru (průtok byl zkalibrovaný,
-  přetok to nebyl; tiskem s vypnutým ventilátorem zatím neověřeno).
+- Drsná horní plocha podstavy na jedné straně (příčina zatím neznámá): první
+  podstava vyšla drsná a lesklá podél okraje a lůžek jen na jedné straně.
+  Průtok byl zkalibrovaný a pomocný ventilátor (Auxiliary part cooling fan)
+  byl vypnutý (0 %, výchozí v profilu Bambu PETG), takže to nezpůsobilo ani
+  jedno. Možné příčiny: chlazení z jedné strany tiskové hlavy, směr horní
+  vrstvy nebo podložka v tom místě nepatrně výš. Při dalším tisku si
+  poznamenat, na které straně tiskárny drsná strana je; když zůstane u
+  stejné strany tiskárny, jde o podložku nebo hlavu.
 - Z hop when retract 0,4 mm (nastavení tiskárny, Extruder; typ Slope nebo
   Spiral) a zapnuté „Avoid crossing walls“: nad horní plochou ramene se už
   tiskne jen přítlačný kroužek a zesílení patky a bez zvednutí tryska mezi
