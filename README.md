@@ -90,9 +90,9 @@ Bambu Lab printer; what helped or is recommended:
 - Sparse infill 15 % (the default): the base then weighs about 88 g, enough
   for the close-to-the-work configuration without ballast (it needs at
   least about 70 g). Do not go below about 10 % (about 80 g); the slicer
-  shows the weight after slicing. Recommended for the close-to-the-work
-  configuration: 20 to 25 % (about 96 to 103 g), a little more margin
-  against a tug on the cable.
+  shows the weight after slicing. Tested: with 15 % the close-to-the-work
+  configuration does not tip over. Optional: 20 to 25 % (about 96 to 103 g)
+  for a little more margin against a tug on the cable.
 - Rough top face of the base on one side (cause not known yet): the first
   base came out rough and glossy along the edge and the sockets on one side
   only. Flow was calibrated and the auxiliary part cooling fan was off (0 %,
@@ -176,9 +176,8 @@ tongue slots (`tongue_len = 0`) fits, the USB-C plug goes in at full tilt.
 Changed since, not printed yet: square-edged foot bottom (the arms stood
 slightly askew in the sockets) and the arm bolts moved from -4 to -14 mm.
 A base printed before needs a hole at -14 mm on each side: drill 3.2 mm,
-then from below the recess of its variant (see Base variants). Still to check: tipping stability in the
-close-to-the-work configuration in practice (by calculation it holds
-without ballast).
+then from below the recess of its variant (see Base variants). The close-to-the-work
+configuration does not tend to tip over with a base printed at 15 % infill.
 
 ### Possible changes
 
@@ -286,9 +285,9 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
   na ni nastavené (`layer_h`). Bez podpěr.
 - Výplň 15 % (výchozí): podstava pak váží asi 88 g, což stačí pro
   konfiguraci blízko práce bez zátěže (potřebuje aspoň asi 70 g). Nejít pod
-  asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování. Doporučení pro
-  konfiguraci blízko práce: 20 až 25 % (asi 96 až 103 g), o něco větší
-  rezerva proti zatažení za kabel.
+  asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování. Vyzkoušeno:
+  s 15 % se konfigurace blízko práce nepřevrací. Volitelně 20 až 25 % (asi
+  96 až 103 g) pro o něco větší rezervu proti zatažení za kabel.
 - Drsná horní plocha podstavy na jedné straně (příčina zatím neznámá): první
   podstava vyšla drsná a lesklá podél okraje a lůžek jen na jedné straně.
   Průtok byl zkalibrovaný a pomocný ventilátor (Auxiliary part cooling fan)
@@ -369,8 +368,8 @@ jazýčků (`tongue_len = 0`) sedí, konektor USB-C jde zasunout i při plném
 náklonu. Od té doby změněno, zatím nevytištěno: spodek patky bez zkosení
 (stojny stály v lůžkách mírně nakřivo) a šrouby patky přesunuté z -4 na
 -14 mm. Dříve vytištěná podstava potřebuje na každé straně díru -14 mm: vrták
-3,2 mm, zespodu zahloubení podle varianty (viz Varianty podstavy). Zbývá v praxi ověřit stabilitu
-v konfiguraci blízko práce (výpočtem drží bez zátěže).
+3,2 mm, zespodu zahloubení podle varianty (viz Varianty podstavy). Konfigurace blízko
+práce s podstavou vytištěnou s výplní 15 % nemá tendenci se převrátit.
 
 ### Výhled
 
