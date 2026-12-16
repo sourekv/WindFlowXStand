@@ -7,6 +7,8 @@
 // exhaust end. The sleeve hangs between two arms on the two included knurled thumb
 // screws (M4 x 16), which go through the arms into these nuts. The screws are
 // the tilt pivot and the tilt lock: loosen, tilt, tighten.
+// The arms sit in sockets in the base and are bolted from below with M3 bolts
+// into square nuts M3 (DIN 562) in pockets in their feet.
 //
 // Design language follows the extractor: flat faces, straight lines,
 // 45-degree chamfered edges and cut corners, an octagonal base and grooves
