@@ -34,6 +34,8 @@ show_hardware = true;
 show_device = true;
 // preview only: + = tilted further down (the fan face itself already looks down)
 tilt = 0;              // [-30:5:30]
+// preview only: standard, or close to the work (arms turned 180 deg and swapped, extractor hung in turned round)
+config = "standard";   // [standard, close]
 
 /* [Extractor] */
 // ---------- extractor (caliper values marked MEASURED, the rest are estimates) ----------
@@ -486,10 +488,21 @@ if (part == "usbcheck") {
     arm_print();
     translate([0, -8, 0]) mirror([0, 1, 0]) arm_print();
 } else {
-    color("gainsboro") stand();
-    if (show_hardware) hardware();
-    color("darkgray") sleeve();
-    if (show_device) extractor();
+    color("gainsboro") base();
+    config_frame() {
+        color("gainsboro") { arm(1); arm(-1); }
+        if (show_hardware) hardware();
+        color("darkgray") sleeve();
+        if (show_device) extractor();
+    }
+}
+
+// close-to-the-work configuration: everything above the base turned 180 deg
+// about the foot centre (the arm bolts are symmetric about it)
+module config_frame() {
+    xc = (foot_back + foot_front) / 2;
+    if (config == "close") translate([2 * xc, 0, 0]) rotate([0, 0, 180]) children();
+    else children();
 }
 
 // right arm lying on its flat outer face: layers run along the arm (stiffest),

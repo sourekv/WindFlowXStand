@@ -135,13 +135,15 @@ the foot centre, so each arm fits its socket either way round.
    centre of gravity is then up to about 37 mm past that edge (full tilt,
    extractor with sleeve 108 g). The printed base (88 g, its centre 84.5 mm
    from the edge) holds it with a margin of about 1.9 without ballast; it
-   needs at least about 70 g for a margin of 1.5.
+   needs at least about 70 g for a margin of 1.5. Previews:
+   `output/preview_close_assembly.png`, `output/preview_close_side.png`
+   (`config = "close"` in the Customizer).
 
 ### Files
 
 - `stand.scad` – parametric model (OpenSCAD 2021.01). In the Customizer:
   `part` (assembly / print_all / base / arm_right / arm_left / arms / sleeve), `show_device`,
-  `show_hardware`, `head_type`, `tilt`.
+  `show_hardware`, `head_type`, `tilt`, `config` (standard / close).
 - Requires the library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
   attached with `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
   bridged_hole, nut_pockets): clone it next to this
@@ -324,12 +326,14 @@ středu patky, takže stojna sedí v lůžku v obou směrech.
    pak až asi 37 mm za tímto okrajem (plný náklon, odsávačka s objímkou
    108 g). Vytištěná podstava (88 g, její střed 84,5 mm od okraje) ji udrží
    s rezervou asi 1,9 bez zátěže; pro rezervu 1,5 musí vážit aspoň asi 70 g.
+   Náhledy: `output/preview_close_assembly.png`,
+   `output/preview_close_side.png` (v Customizeru `config = "close"`).
 
 ### Soubory
 
 - `stand.scad` – parametrický model (OpenSCAD 2021.01). V Customizeru:
   `part` (sestava / všechny tištěné díly / základna / pravá a levá stojna / obě stojny / objímka), `show_device`,
-  `show_hardware`, `head_type`, `tilt`.
+  `show_hardware`, `head_type`, `tilt`, `config` (základní / blízko práce).
 - Potřebuje knihovnu [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib),
   připojenou přes `use <OpenscadPrintLib/holes/...>` (counterbore, countersink,
   bridged_hole, nut_pockets): naklonujte ji vedle

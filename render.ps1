@@ -35,6 +35,8 @@ Invoke-Scad (@("-o", (Join-Path $out "preview_front.png"), "-D", 'part="assembly
 Invoke-Scad (@("-o", (Join-Path $out "preview_stand_only.png"), "-D", 'part="assembly"', "-D", "show_device=false") + $img + @("--camera=0,0,0,62,0,38,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_side_0.png"), "-D", 'part="assembly"', "-D", "tilt=0") + $img + @("--camera=0,0,0,90,0,0,0", "--projection=ortho", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_usb_side.png"), "-D", 'part="assembly"', "-D", "tilt=0") + $img + @("--camera=0,0,0,65,0,140,0", $src))
+Invoke-Scad (@("-o", (Join-Path $out "preview_close_assembly.png"), "-D", 'part="assembly"', "-D", 'config="close"', "-D", "tilt=30") + $img + @("--camera=0,0,0,62,0,218,0", $src))
+Invoke-Scad (@("-o", (Join-Path $out "preview_close_side.png"), "-D", 'part="assembly"', "-D", 'config="close"', "-D", "tilt=30") + $img + @("--camera=0,0,0,90,0,0,0", "--projection=ortho", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_bottom.png"), "-D", 'part="base_flipped"') + $img + @("--camera=0,0,0,30,0,20,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_sleeve.png"), "-D", 'part="sleeve"') + $img + @("--camera=0,0,0,55,0,30,0", $src))
 Invoke-Scad (@("-o", (Join-Path $out "preview_print_all.png"), "-D", 'part="print_all"') + $img + @("--camera=0,0,0,45,0,30,0", $src))
