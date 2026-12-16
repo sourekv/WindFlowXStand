@@ -176,9 +176,7 @@ configurations. The sleeve without tongue slots (`tongue_len = 0`) fits, the
 USB-C plug goes in at full tilt, the arm feet (square-edged bottom) stand
 straight in the sockets, both configurations go together without force, and
 the close-to-the-work configuration does not tend to tip over with a base
-printed at 15 % infill. A base printed before the bolts moved from -4 to
--14 mm needs a hole at -14 mm on each side: drill 3.2 mm, then from below the
-recess of its variant (see Base variants).
+printed at 15 % infill.
 
 ### Possible changes
 
@@ -369,9 +367,7 @@ konfiguracích. Objímka bez zářezů jazýčků (`tongue_len = 0`) sedí, kone
 USB-C jde zasunout i při plném náklonu, patky stojen (spodek bez zkosení)
 stojí v lůžkách rovně, obě konfigurace jdou smontovat bez násilí a
 konfigurace blízko práce s podstavou vytištěnou s výplní 15 % nemá tendenci
-se převrátit. Podstava vytištěná před přesunem šroubů z -4 na -14 mm
-potřebuje na každé straně díru -14 mm: vrták 3,2 mm, zespodu zahloubení
-podle varianty (viz Varianty podstavy).
+se převrátit.
 
 ### Výhled
 
