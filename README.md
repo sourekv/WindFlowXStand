@@ -171,13 +171,14 @@ Still estimates (they only shape the preview of the extractor): `fan_angle`,
 `fan_face`, `fan_d`, `fan_len`, `usb_z`; the
 thumb screw head diameter `head_d`.
 
-Tested: the whole stand printed in PETG and assembled; the sleeve without
-tongue slots (`tongue_len = 0`) fits, the USB-C plug goes in at full tilt.
-Changed since, not printed yet: square-edged foot bottom (the arms stood
-slightly askew in the sockets) and the arm bolts moved from -4 to -14 mm.
-A base printed before needs a hole at -14 mm on each side: drill 3.2 mm,
-then from below the recess of its variant (see Base variants). The close-to-the-work
-configuration does not tend to tip over with a base printed at 15 % infill.
+Tested: the whole stand printed in PETG and assembled in both
+configurations. The sleeve without tongue slots (`tongue_len = 0`) fits, the
+USB-C plug goes in at full tilt, the arm feet (square-edged bottom) stand
+straight in the sockets, both configurations go together without force, and
+the close-to-the-work configuration does not tend to tip over with a base
+printed at 15 % infill. A base printed before the bolts moved from -4 to
+-14 mm needs a hole at -14 mm on each side: drill 3.2 mm, then from below the
+recess of its variant (see Base variants).
 
 ### Possible changes
 
@@ -363,13 +364,14 @@ Zbývá odhad (ovlivňuje jen náhled odsávačky): `fan_angle`, `fan_face`,
 `fan_d`, `fan_len`, `usb_z`; průměr hlavy
 rýhovaného šroubu `head_d`.
 
-Vyzkoušeno: celý stojánek vytištěný z PETG a sestavený; objímka bez zářezů
-jazýčků (`tongue_len = 0`) sedí, konektor USB-C jde zasunout i při plném
-náklonu. Od té doby změněno, zatím nevytištěno: spodek patky bez zkosení
-(stojny stály v lůžkách mírně nakřivo) a šrouby patky přesunuté z -4 na
--14 mm. Dříve vytištěná podstava potřebuje na každé straně díru -14 mm: vrták
-3,2 mm, zespodu zahloubení podle varianty (viz Varianty podstavy). Konfigurace blízko
-práce s podstavou vytištěnou s výplní 15 % nemá tendenci se převrátit.
+Vyzkoušeno: celý stojánek vytištěný z PETG a sestavený v obou
+konfiguracích. Objímka bez zářezů jazýčků (`tongue_len = 0`) sedí, konektor
+USB-C jde zasunout i při plném náklonu, patky stojen (spodek bez zkosení)
+stojí v lůžkách rovně, obě konfigurace jdou smontovat bez násilí a
+konfigurace blízko práce s podstavou vytištěnou s výplní 15 % nemá tendenci
+se převrátit. Podstava vytištěná před přesunem šroubů z -4 na -14 mm
+potřebuje na každé straně díru -14 mm: vrták 3,2 mm, zespodu zahloubení
+podle varianty (viz Varianty podstavy).
 
 ### Výhled
 
