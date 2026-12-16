@@ -81,7 +81,9 @@ Bambu Lab printer; what helped or is recommended:
 - Sparse infill 15 % (the default): the base then weighs about 88 g, enough
   for the close-to-the-work configuration without ballast (it needs at
   least about 70 g). Do not go below about 10 % (about 80 g); the slicer
-  shows the weight after slicing.
+  shows the weight after slicing. Recommended for the close-to-the-work
+  configuration: 20 to 25 % (about 96 to 103 g), a little more margin
+  against a tug on the cable.
 - Auxiliary part cooling fan 0 % in the PETG filament profile: with the fan
   on, the top face of the base came out rough and glossy on one side, most
   likely the side facing the fan (flow was calibrated, so it was not
@@ -260,7 +262,9 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
   na ni nastavené (`layer_h`). Bez podpěr.
 - Výplň 15 % (výchozí): podstava pak váží asi 88 g, což stačí pro
   konfiguraci blízko práce bez zátěže (potřebuje aspoň asi 70 g). Nejít pod
-  asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování.
+  asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování. Doporučení pro
+  konfiguraci blízko práce: 20 až 25 % (asi 96 až 103 g), o něco větší
+  rezerva proti zatažení za kabel.
 - Pomocný ventilátor (Auxiliary part cooling fan) v profilu PETG na 0 %:
   se zapnutým ventilátorem vyšla horní plocha podstavy na jedné straně
   drsná a lesklá, nejspíš na straně k ventilátoru (průtok byl zkalibrovaný,
