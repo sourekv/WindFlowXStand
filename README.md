@@ -32,6 +32,19 @@ The M3 holes in the arms lie horizontally when printed: they are round with a
 short one-layer bridge on top (`bridged_hole`), so the bolts go in without
 drilling. Silver or aluminium-grey matte filament matches the extractor.
 
+### Bill of materials
+
+| Qty | Item | Where |
+|---|---|---|
+| 1 | base, printed (one variant, see Base variants) | on the desk |
+| 2 | arm, printed (`arm_right`, `arm_left`) | in the sockets of the base |
+| 1 | sleeve, printed in PETG | on the extractor |
+| 4 | M3 bolt, length by base variant: M3x12 socket head (ISO 4762) or M3x16 countersunk (ISO 10642) | arms to base, from below |
+| 4 | square nut M3 (DIN 562) | pockets in the arm feet |
+| 2 | low square nut M4 (DIN 562) | bosses of the sleeve |
+| 2 | knurled thumb screw M4 x 16 (included with the extractor) | through the arms into the sleeve, tilt pivot |
+| 4 | stick-on rubber foot 10 mm (optional) | recesses under the base |
+
 ### Base variants
 
 The arms are bolted to the base from below with M3 bolts; the base comes in
@@ -67,10 +80,6 @@ add `-D bridge_in_model=false` for the slicer bridge variant (socket head
 only), and `-D layer_h=0.16` for another layer height. In Windows PowerShell
 5.1 write the quotes as `'part=\"base\"'`.
 
-Other hardware: 4x M3 square nut (DIN 562); 2x low square nut M4 (DIN 562)
-for the sleeve; 2x knurled thumb screw M4 x 16 (included with the
-extractor); optionally 4 stick-on rubber feet (10 mm).
-
 ### Print settings (Bambu Studio, PETG)
 
 All parts in one filament, PETG (the sleeve walls have to flex). Tested on a
@@ -103,7 +112,7 @@ Bambu Lab printer; what helped or is recommended:
    snap into the holes in the exhaust cap.
 2. Slide a square nut M4 into each boss from the back end (the slot opens
    on the exhaust side); the thumb screw then keeps it in place.
-3. Push a square nut into each pocket on the inner side of the arm feet.
+3. Push a square nut M3 into each pocket on the inner side of the arm feet.
 4. Set the arms into the sockets in the base and bolt them from below
    (2 bolts per arm).
 5. Hold the extractor with the sleeve between the arms and screw the thumb
@@ -214,6 +223,19 @@ Otvory M3 ve stojnách leží při tisku vodorovně: jsou kulaté s krátkým mo
 přes jednu vrstvu nahoře (`bridged_hole`), takže šrouby projdou bez vrtání.
 K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 
+### Kusovník
+
+| Počet | Položka | Kam |
+|---|---|---|
+| 1 | podstava, tištěná (jedna varianta, viz Varianty podstavy) | na stůl |
+| 2 | stojna, tištěná (`arm_right`, `arm_left`) | do lůžek podstavy |
+| 1 | objímka, tištěná z PETG | na odsávačku |
+| 4 | šroub M3, délka podle varianty podstavy: M3x12 s válcovou hlavou (ISO 4762) nebo M3x16 se zapuštěnou hlavou (ISO 10642) | stojny k podstavě, zespodu |
+| 4 | čtvercová matice M3 (DIN 562) | kapsy v patách stojen |
+| 2 | nízká čtvercová matice M4 (DIN 562) | nálitky objímky |
+| 2 | rýhovaný šroub M4 x 16 (přiložený k odsávačce) | přes stojny do objímky, osa náklonu |
+| 4 | samolepicí gumová nožička 10 mm (nepovinné) | vybrání pod podstavou |
+
 ### Varianty podstavy
 
 Stojny se k podstavě přišroubují zespodu šrouby M3; podstava je ve třech
@@ -249,10 +271,6 @@ pro variantu s mosty ze sliceru přidat `-D bridge_in_model=false` (jen
 válcová hlava) a pro jinou výšku vrstvy `-D layer_h=0.16`. Ve Windows
 PowerShellu 5.1 psát uvozovky jako `'part=\"base\"'`.
 
-Další spojovací materiál: 4x čtvercová matice M3 (DIN 562); 2x nízká čtvercová
-matice M4 (DIN 562) do objímky; 2x rýhovaný šroub M4 x 16 (přiložený
-k odsávačce); případně 4 samolepicí gumové nožičky (10 mm).
-
 ### Nastavení tisku (Bambu Studio, PETG)
 
 Všechny díly z jednoho filamentu, PETG (boky objímky musí pružit). Vyzkoušeno
@@ -284,8 +302,8 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
    otvorů v zadním víčku.
 2. Do každého nálitku zasuňte zezadu (od výfuku) čtvercovou matici M4;
    pak ji drží rýhovaný šroub.
-3. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice.
-4. Stojny vložte do lůžek v základně a zespodu přišroubujte (2 šrouby na stojnu).
+3. Do kapes na vnitřní straně pat stojen zasuňte čtvercové matice M3.
+4. Stojny vložte do lůžek v podstavě a zespodu přišroubujte (2 šrouby na stojnu).
 5. Odsávačku s objímkou podržte mezi stojnami a rýhované šrouby zašroubujte
    přes stojny do matic v objímce.
 
