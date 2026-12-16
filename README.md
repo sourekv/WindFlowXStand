@@ -93,14 +93,12 @@ Bambu Lab printer; what helped or is recommended:
   shows the weight after slicing. Tested: with 15 % the close-to-the-work
   configuration does not tip over. Optional: 20 to 25 % (about 96 to 103 g)
   for a little more margin against a tug on the cable.
-- Rough top face of the base on one side (cause not known yet): the first
-  base came out rough and glossy along the edge and the sockets on one side
-  only. Flow was calibrated and the auxiliary part cooling fan was off (0 %,
-  the default in the Bambu PETG profile), so neither is the cause. Possible:
-  part cooling from one side of the toolhead, the top layer direction, or the
-  bed slightly higher there. Next print: note which side of the printer it
-  is on; if the rough side stays with the printer, it is the bed or the
-  toolhead.
+- Rough top face of the base on one side: the first base came out rough
+  and glossy along the edge and the sockets on one side only (flow
+  calibrated, auxiliary part cooling fan off). With the base turned 90° on
+  the plate the defect was gone, so it depends on the direction the base
+  lies on the printer (top layer direction or part cooling from one side of
+  the toolhead). Lay the base turned 90° from the default orientation.
 - Z hop when retract 0.4 mm (Printer settings, Extruder; type Slope or
   Spiral) and "Avoid crossing walls" on: above the top face of the arm only
   the contact ring and the foot flange still print, and without z hop the
@@ -287,14 +285,12 @@ na tiskárně Bambu Lab; co pomohlo nebo se doporučuje:
   asi 10 % (asi 80 g); slicer ukáže hmotnost po slicování. Vyzkoušeno:
   s 15 % se konfigurace blízko práce nepřevrací. Volitelně 20 až 25 % (asi
   96 až 103 g) pro o něco větší rezervu proti zatažení za kabel.
-- Drsná horní plocha podstavy na jedné straně (příčina zatím neznámá): první
-  podstava vyšla drsná a lesklá podél okraje a lůžek jen na jedné straně.
-  Průtok byl zkalibrovaný a pomocný ventilátor (Auxiliary part cooling fan)
-  byl vypnutý (0 %, výchozí v profilu Bambu PETG), takže to nezpůsobilo ani
-  jedno. Možné příčiny: chlazení z jedné strany tiskové hlavy, směr horní
-  vrstvy nebo podložka v tom místě nepatrně výš. Při dalším tisku si
-  poznamenat, na které straně tiskárny drsná strana je; když zůstane u
-  stejné strany tiskárny, jde o podložku nebo hlavu.
+- Drsná horní plocha podstavy na jedné straně: první podstava vyšla drsná
+  a lesklá podél okraje a lůžek jen na jedné straně (průtok zkalibrovaný,
+  pomocný ventilátor vypnutý). S podstavou otočenou na podložce o 90° vada
+  zmizela, takže záleží na tom, jak podstava na tiskárně leží (směr horní
+  vrstvy nebo chlazení z jedné strany tiskové hlavy). Podstavu položit
+  otočenou o 90° proti výchozí orientaci.
 - Z hop when retract 0,4 mm (nastavení tiskárny, Extruder; typ Slope nebo
   Spiral) a zapnuté „Avoid crossing walls“: nad horní plochou ramene se už
   tiskne jen přítlačný kroužek a zesílení patky a bez zvednutí tryska mezi
