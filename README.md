@@ -191,8 +191,9 @@ them.
   front corner. The arms stay as they are and both configurations keep
   working. Calculated margin against tipping in the close-to-the-work
   configuration at full tilt: about 0.9 without nuts (tips over), 1.8 with 2
-  nuts, 2.2 with 3 (1.9 with the current base). The centre of gravity of the
-  extractor is an estimate. The nuts go in during printing: a pause in Bambu
+  nuts, 2.2 with 3 (1.9 with the current base). Up to 6 nuts fit: 4 in a row
+  along the front edge (margin about 2.7) and 2 in a second row between the
+  arm feet (about 3.4). The centre of gravity of the extractor is an estimate. The nuts go in during printing: a pause in Bambu
   Studio (right-click on the layer slider, "Add pause") right after the last
   layer of the pockets, so the printer covers them. The nut is 10 mm high, so
   the whole base gets about 13 mm thick (1 mm floor, 10.3 mm pocket, 1.6 mm
@@ -400,7 +401,8 @@ zůstává stabilní.
   rohu. Stojny zůstanou beze změny a obě konfigurace fungují dál. Vypočtená
   rezerva proti převržení v konfiguraci blízko práce při plném náklonu: asi
   0,9 bez matic (převrátí se), 1,8 se 2 maticemi, 2,2 se 3 (dnešní podstava
-  1,9). Těžiště odsávačky je odhad. Matice se vloží během tisku: pauza
+  1,9). Vejde se až 6 matic: 4 v řadě podél předního okraje (rezerva asi 2,7)
+  a 2 ve druhé řadě mezi patkami stojen (asi 3,4). Těžiště odsávačky je odhad. Matice se vloží během tisku: pauza
   v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
   poslední vrstvě kapes, tiskárna je pak přetiskne. Matice má výšku 10 mm,
   takže se celá podstava zesílí na asi 13 mm (dno 1 mm, kapsa 10,3 mm, strop
