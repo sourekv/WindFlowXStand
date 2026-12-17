@@ -139,9 +139,6 @@ grooves    = 4;        // grille-like grooves at the back of the base (0 = none)
 groove_w   = 2;
 groove_p   = 4.5;      // groove pitch
 groove_d   = 1;
-foot_pad_d = 10.5;     // recesses for stick-on rubber feet: diameter (0 = none)
-foot_pad_h = 1.2;      //   depth
-foot_pad_edge = 8;     //   minimum distance from the pad edge to the nearest base edge (also the cut corners)
 
 /* [Hidden] */
 $fn = 64;
@@ -249,16 +246,6 @@ module base_2d(inset = 0) {
     offset(delta = -inset) translate([-base_back, -base_w/2]) chamfered_rect([base_back + base_front, base_w], base_cut);
 }
 
-// rubber pad centres: inset "a" from both straight edges so that the distance to
-// the straight edges and to the 45-degree corner cut is at least r + foot_pad_edge
-pad_r = foot_pad_d / 2;
-pad_a = max(pad_r + foot_pad_edge, ((pad_r + foot_pad_edge) * sqrt(2) + base_cut) / 2);
-pad_pos = [for (x = [-base_back + pad_a, base_front - pad_a], y = [-1, 1]) [x, y * (base_w/2 - pad_a)]];
-head_r = (head_type == "countersunk" ? cs_d : cb_d) / 2;
-for (pp = pad_pos, bx = bolt_x, s = [-1, 1])
-    if (foot_pad_d > 0 && norm(pp - [bx, s*bolt_y]) < pad_r + head_r + 1.5)
-        echo(str("WARNING: rubber pad at ", pp, " overlaps the bolt head recess at ", [bx, s*bolt_y]));
-
 module base() {
     translate([0, 0, -pivot_h]) difference() {
         chamfered_extrude(base_t, ch * 1.5, 0.6) base_2d();
@@ -267,9 +254,6 @@ module base() {
             for (i = [0:grooves-1])
                 translate([-base_back + 9 + i*groove_p, -(foot_y0 - 3), base_t - groove_d])
                     cube([groove_w, 2*(foot_y0 - 3), groove_d + 1]);
-        // rubber feet recesses
-        if (foot_pad_d > 0)
-            for (pp = pad_pos) translate([pp[0], pp[1], -eps]) cylinder(d = foot_pad_d, h = foot_pad_h);
         for (s = [-1, 1]) mirror([0, s < 0 ? 1 : 0, 0]) {
             // socket for the arm foot
             translate([foot_back - socket_gap, foot_y0 - socket_gap, base_t - socket_d])
@@ -473,7 +457,7 @@ if (part == "usbcheck") {
     echo(str("print_all footprint: ", base_back + base_front + 6 + sl_x, " x ",
              round(base_w + 6 + arm_l), " mm"));
 } else if (part == "base_flipped") {
-    // base seen from below (preview of the counterbores and pad recesses)
+    // base seen from below (preview of the counterbores)
     rotate([180, 0, 0]) translate([0, 0, pivot_h]) base();
 } else if (part == "base") {
     // base on the bed; counterbores from below bridge over cleanly

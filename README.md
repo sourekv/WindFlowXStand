@@ -43,7 +43,7 @@ drilling. Silver or aluminium-grey matte filament matches the extractor.
 | 4 | square nut M3 (DIN 562) | pockets in the arm feet |
 | 2 | low square nut M4 (DIN 562) | bosses of the sleeve |
 | 2 | knurled thumb screw M4 x 16 (included with the extractor) | through the arms into the sleeve, tilt pivot |
-| 4 | stick-on rubber foot 10 mm (optional) | recesses under the base |
+| 4 | thin stick-on felt pad, about 10 mm (optional) | under the base, right at the short edges |
 
 ### Base variants
 
@@ -178,6 +178,11 @@ straight in the sockets, both configurations go together without force, and
 the close-to-the-work configuration does not tend to tip over with a base
 printed at 15 % infill.
 
+Feet: the stand tips over its feet, not over the base edge. Rubber feet in
+recesses about 18 mm in from the edge made the close-to-the-work
+configuration unstable, so the recesses were dropped. If you want feet, stick
+thin felt pads right at the short edges.
+
 ### Possible changes
 
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
@@ -238,7 +243,7 @@ K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 | 4 | čtvercová matice M3 (DIN 562) | kapsy v patách stojen |
 | 2 | nízká čtvercová matice M4 (DIN 562) | nálitky objímky |
 | 2 | rýhovaný šroub M4 x 16 (přiložený k odsávačce) | přes stojny do objímky, osa náklonu |
-| 4 | samolepicí gumová nožička 10 mm (nepovinné) | vybrání pod podstavou |
+| 4 | tenká samolepicí filcová podložka, asi 10 mm (nepovinné) | pod podstavu, úplně na okraj kratších stran |
 
 ### Varianty podstavy
 
@@ -368,6 +373,11 @@ USB-C jde zasunout i při plném náklonu, patky stojen (spodek bez zkosení)
 stojí v lůžkách rovně, obě konfigurace jdou smontovat bez násilí a
 konfigurace blízko práce s podstavou vytištěnou s výplní 15 % nemá tendenci
 se převrátit.
+
+Nožičky: stojánek se převrací přes nožičky, ne přes hranu podstavy. Gumové
+nožičky ve vybráních asi 18 mm od okraje udělaly konfiguraci blízko práce
+nestabilní, proto byla vybrání zrušená. Kdo chce nožičky, ať nalepí tenké
+filcové podložky úplně na okraj kratších stran.
 
 ### Výhled
 
