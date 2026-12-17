@@ -185,6 +185,12 @@ thin felt pads right at the short edges.
 
 ### Possible changes
 
+- Smaller base with ballast: a base only around the arm feet (about 90 x 117 mm
+  instead of 169 x 117 mm) with 4 to 5 M12 nuts (about 17 g each) in hex
+  pockets from below at the end away from the extractor. Such a base is
+  symmetric, so both configurations become one. About 50 g of steel gives a
+  margin of 1.5 against tipping, about 75 g a margin of 2. Saves about 40 g of
+  filament but needs a new print. Just an idea.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
   end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
@@ -381,6 +387,12 @@ filcové podložky úplně na okraj kratších stran.
 
 ### Výhled
 
+- Menší podstava se zátěží: podstava jen kolem patek stojen (asi 90 x 117 mm
+  místo 169 x 117 mm) se 4 až 5 maticemi M12 (asi 17 g kus) v šestihranných
+  kapsách zespodu na konci odvráceném od odsávačky. Taková podstava je
+  souměrná, takže obě konfigurace splynou do jedné. Asi 50 g oceli dá rezervu
+  proti převržení 1,5, asi 75 g rezervu 2. Ušetří asi 40 g filamentu, ale
+  podstava se musí vytisknout znovu. Zatím jen nápad.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
   (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm
