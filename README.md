@@ -187,13 +187,13 @@ them.
 ### Possible changes
 
 - Square base with ballast: 117 x 117 mm instead of 169 x 117 mm, shortened
-  only at the front, with 2 standard M12 nuts (about 17 g each), one in each
-  front corner. The arms stay as they are and both configurations keep
-  working. Calculated margin against tipping in the close-to-the-work
-  configuration at full tilt: about 0.9 without nuts (tips over), 1.8 with 2
-  nuts, 2.2 with 3 (1.9 with the current base). Up to 6 nuts fit: 4 in a row
-  along the front edge (margin about 2.7) and 2 in a second row between the
-  arm feet (about 3.4). The centre of gravity of the extractor is an estimate. The nuts go in during printing: a pause in Bambu
+  only at the front, with 6 standard M12 nuts (about 17 g each): 4 in a row
+  along the front edge and 2 in a second row between the arm feet. The arms
+  stay as they are and both configurations keep working. Calculated margin
+  against tipping in the close-to-the-work configuration at full tilt: about
+  3.4 with 6 nuts (1.9 with the current base). Fewer nuts work too: 2 in the
+  front corners give about 1.8, without nuts it tips over (0.9). The centre of
+  gravity of the extractor is an estimate. The nuts go in during printing: a pause in Bambu
   Studio (right-click on the layer slider, "Add pause") right after the last
   layer of the pockets, so the printer covers them. The nut is 10 mm high, so
   the whole base gets about 13 mm thick (1 mm floor, 10.3 mm pocket, 1.6 mm
@@ -399,12 +399,13 @@ zůstává stabilní.
 ### Výhled
 
 - Čtvercová podstava se zátěží: 117 x 117 mm místo 169 x 117 mm, zkrácená jen
-  vpředu, se 2 běžnými maticemi M12 (asi 17 g kus), po jedné v každém předním
-  rohu. Stojny zůstanou beze změny a obě konfigurace fungují dál. Vypočtená
-  rezerva proti převržení v konfiguraci blízko práce při plném náklonu: asi
-  0,9 bez matic (převrátí se), 1,8 se 2 maticemi, 2,2 se 3 (dnešní podstava
-  1,9). Vejde se až 6 matic: 4 v řadě podél předního okraje (rezerva asi 2,7)
-  a 2 ve druhé řadě mezi patkami stojen (asi 3,4). Těžiště odsávačky je odhad. Matice se vloží během tisku: pauza
+  vpředu, se 6 běžnými maticemi M12 (asi 17 g kus): 4 v řadě podél předního
+  okraje a 2 ve druhé řadě mezi patkami stojen. Stojny zůstanou beze změny
+  a obě konfigurace fungují dál. Vypočtená rezerva proti převržení
+  v konfiguraci blízko práce při plném náklonu: asi 3,4 se 6 maticemi (dnešní
+  podstava 1,9). Stačí i méně: 2 matice v předních rozích dají asi 1,8, bez
+  matic se převrátí (0,9). Těžiště odsávačky je odhad. Matice se vloží během
+  tisku: pauza
   v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
   poslední vrstvě kapes, tiskárna je pak přetiskne. Matice má výšku 10 mm,
   takže se celá podstava zesílí na asi 13 mm (dno 1 mm, kapsa 10,3 mm, strop
