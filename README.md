@@ -181,7 +181,8 @@ printed at 15 % infill.
 Feet: the stand tips over its feet, not over the base edge. Rubber feet in
 recesses about 18 mm in from the edge made the close-to-the-work
 configuration unstable, so the recesses were dropped. If you want feet, stick
-thin felt pads right at the short edges.
+thin felt pads right at the short edges; tested, the stand stays stable with
+them.
 
 ### Possible changes
 
@@ -390,7 +391,8 @@ se převrátit.
 Nožičky: stojánek se převrací přes nožičky, ne přes hranu podstavy. Gumové
 nožičky ve vybráních asi 18 mm od okraje udělaly konfiguraci blízko práce
 nestabilní, proto byla vybrání zrušená. Kdo chce nožičky, ať nalepí tenké
-filcové podložky úplně na okraj kratších stran.
+filcové podložky úplně na okraj kratších stran; vyzkoušeno, stojánek s nimi
+zůstává stabilní.
 
 ### Výhled
 
