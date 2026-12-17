@@ -197,8 +197,9 @@ them.
   Studio (right-click on the layer slider, "Add pause") right after the last
   layer of the pockets, so the printer covers them. The nut is 10 mm high, so
   the whole base gets about 13 mm thick (1 mm floor, 10.3 mm pocket, 1.6 mm
-  top), the base bolts get 4 mm longer (M3x16 socket head instead of M3x12)
-  and the extractor sits 4 mm higher. Just an idea.
+  top), the bolt head recesses get 4 mm deeper
+  (counterbore 7.2 mm instead of 3.2 mm), so the same bolts fit as now, and
+  the extractor sits 4 mm higher. Just an idea.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
   end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
@@ -406,8 +407,9 @@ zůstává stabilní.
   v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
   poslední vrstvě kapes, tiskárna je pak přetiskne. Matice má výšku 10 mm,
   takže se celá podstava zesílí na asi 13 mm (dno 1 mm, kapsa 10,3 mm, strop
-  1,6 mm), šrouby podstavy se prodlouží o 4 mm (M3x16 s válcovou hlavou místo
-  M3x12) a odsávačka bude o 4 mm výš. Zatím jen nápad.
+  1,6 mm), zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové
+  7,2 mm místo 3,2 mm), takže stačí stejné šrouby jako dnes, a odsávačka bude
+  o 4 mm výš. Zatím jen nápad.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
   (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm
