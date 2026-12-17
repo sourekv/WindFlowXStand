@@ -43,7 +43,7 @@ drilling. Silver or aluminium-grey matte filament matches the extractor.
 | 4 | square nut M3 (DIN 562) | pockets in the arm feet |
 | 2 | low square nut M4 (DIN 562) | bosses of the sleeve |
 | 2 | knurled thumb screw M4 x 16 (included with the extractor) | through the arms into the sleeve, tilt pivot |
-| 4 | thin stick-on felt pad, about 10 mm (optional) | under the base, right at the short edges |
+| 4 | thin stick-on felt pad, about 10 mm (optional) | under the base, flush with the short edges |
 
 ### Base variants
 
@@ -181,7 +181,7 @@ printed at 15 % infill.
 Feet: the stand tips over its feet, not over the base edge. Rubber feet in
 recesses about 18 mm in from the edge made the close-to-the-work
 configuration unstable, so the recesses were dropped. If you want feet, stick
-thin felt pads right at the short edges; tested, the stand stays stable with
+thin felt pads flush with the short edges; tested, the stand stays stable with
 them.
 
 ### Possible changes
@@ -257,7 +257,7 @@ K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 | 4 | čtvercová matice M3 (DIN 562) | kapsy v patách stojen |
 | 2 | nízká čtvercová matice M4 (DIN 562) | nálitky objímky |
 | 2 | rýhovaný šroub M4 x 16 (přiložený k odsávačce) | přes stojny do objímky, osa náklonu |
-| 4 | tenká samolepicí filcová podložka, asi 10 mm (nepovinné) | pod podstavu, úplně na okraj kratších stran |
+| 4 | tenká samolepicí filcová podložka, asi 10 mm (nepovinné) | pod podstavu, zarovnané s okrajem kratších stran |
 
 ### Varianty podstavy
 
@@ -391,7 +391,7 @@ se převrátit.
 Nožičky: stojánek se převrací přes nožičky, ne přes hranu podstavy. Gumové
 nožičky ve vybráních asi 18 mm od okraje udělaly konfiguraci blízko práce
 nestabilní, proto byla vybrání zrušená. Kdo chce nožičky, ať nalepí tenké
-filcové podložky úplně na okraj kratších stran; vyzkoušeno, stojánek s nimi
+filcové podložky zarovnané s okrajem kratších stran; vyzkoušeno, stojánek s nimi
 zůstává stabilní.
 
 ### Výhled
