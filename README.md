@@ -193,8 +193,10 @@ thin felt pads right at the short edges.
   filament but needs a new print. The nuts can go in during printing: a pause
   in Bambu Studio (right-click on the layer slider, "Add pause") right after
   the last layer of the pockets, so the printer covers them. A standard M12
-  nut is 10 mm high, more than the 9 mm base, so either low M12 nuts (DIN 439,
-  6 mm, about 9 g, 6 to 8 of them) or a thicker base at that end. Pockets
+  nut is 10 mm high, more than the 9 mm base, so the whole base gets thicker,
+  about 13 mm (1 mm floor, 10.3 mm pocket, 1.6 mm top). The base bolts then
+  get 4 mm longer (M3x16 socket head instead of M3x12) and the extractor sits
+  4 mm higher. Pockets
   0.2 to 0.4 mm deeper than the nut, so the nozzle cannot hit it. Just an idea.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
@@ -400,8 +402,9 @@ filcové podložky úplně na okraj kratších stran.
   podstava se musí vytisknout znovu. Matice jdou vložit během tisku: pauza
   v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
   poslední vrstvě kapes, tiskárna je pak přetiskne. Běžná matice M12 má 10 mm,
-  víc než podstava silná 9 mm, takže buď nízké matice M12 (DIN 439, 6 mm,
-  asi 9 g, 6 až 8 kusů), nebo na tom konci silnější podstava. Kapsy o 0,2 až
+  víc než podstava silná 9 mm, takže se celá podstava zesílí na asi 13 mm
+  (dno 1 mm, kapsa 10,3 mm, strop 1,6 mm). Šrouby podstavy se pak prodlouží
+  o 4 mm (M3x16 s válcovou hlavou místo M3x12) a odsávačka bude o 4 mm výš. Kapsy o 0,2 až
   0,4 mm hlubší než matice, aby do nich tryska nenarazila. Zatím jen nápad.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
