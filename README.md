@@ -186,19 +186,18 @@ them.
 
 ### Possible changes
 
-- Smaller base with ballast: a base only around the arm feet (about 90 x 117 mm
-  instead of 169 x 117 mm) with 4 to 5 M12 nuts (about 17 g each) in hex
-  pockets from below at the end away from the extractor. Such a base is
-  symmetric, so both configurations become one. About 50 g of steel gives a
-  margin of 1.5 against tipping, about 75 g a margin of 2. Saves about 40 g of
-  filament but needs a new print. The nuts can go in during printing: a pause
-  in Bambu Studio (right-click on the layer slider, "Add pause") right after
-  the last layer of the pockets, so the printer covers them. A standard M12
-  nut is 10 mm high, more than the 9 mm base, so the whole base gets thicker,
-  about 13 mm (1 mm floor, 10.3 mm pocket, 1.6 mm top). The base bolts then
-  get 4 mm longer (M3x16 socket head instead of M3x12) and the extractor sits
-  4 mm higher. Pockets
-  0.2 to 0.4 mm deeper than the nut, so the nozzle cannot hit it. Just an idea.
+- Square base with ballast: 117 x 117 mm instead of 169 x 117 mm, shortened
+  only at the front, with 2 standard M12 nuts (about 17 g each), one in each
+  front corner. The arms stay as they are and both configurations keep
+  working. Calculated margin against tipping in the close-to-the-work
+  configuration at full tilt: about 0.9 without nuts (tips over), 1.8 with 2
+  nuts, 2.2 with 3 (1.9 with the current base). The centre of gravity of the
+  extractor is an estimate. The nuts go in during printing: a pause in Bambu
+  Studio (right-click on the layer slider, "Add pause") right after the last
+  layer of the pockets, so the printer covers them. The nut is 10 mm high, so
+  the whole base gets about 13 mm thick (1 mm floor, 10.3 mm pocket, 1.6 mm
+  top), the base bolts get 4 mm longer (M3x16 socket head instead of M3x12)
+  and the extractor sits 4 mm higher. Just an idea.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
   end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
@@ -396,18 +395,17 @@ zůstává stabilní.
 
 ### Výhled
 
-- Menší podstava se zátěží: podstava jen kolem patek stojen (asi 90 x 117 mm
-  místo 169 x 117 mm) se 4 až 5 maticemi M12 (asi 17 g kus) v šestihranných
-  kapsách zespodu na konci odvráceném od odsávačky. Taková podstava je
-  souměrná, takže obě konfigurace splynou do jedné. Asi 50 g oceli dá rezervu
-  proti převržení 1,5, asi 75 g rezervu 2. Ušetří asi 40 g filamentu, ale
-  podstava se musí vytisknout znovu. Matice jdou vložit během tisku: pauza
+- Čtvercová podstava se zátěží: 117 x 117 mm místo 169 x 117 mm, zkrácená jen
+  vpředu, se 2 běžnými maticemi M12 (asi 17 g kus), po jedné v každém předním
+  rohu. Stojny zůstanou beze změny a obě konfigurace fungují dál. Vypočtená
+  rezerva proti převržení v konfiguraci blízko práce při plném náklonu: asi
+  0,9 bez matic (převrátí se), 1,8 se 2 maticemi, 2,2 se 3 (dnešní podstava
+  1,9). Těžiště odsávačky je odhad. Matice se vloží během tisku: pauza
   v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
-  poslední vrstvě kapes, tiskárna je pak přetiskne. Běžná matice M12 má 10 mm,
-  víc než podstava silná 9 mm, takže se celá podstava zesílí na asi 13 mm
-  (dno 1 mm, kapsa 10,3 mm, strop 1,6 mm). Šrouby podstavy se pak prodlouží
-  o 4 mm (M3x16 s válcovou hlavou místo M3x12) a odsávačka bude o 4 mm výš. Kapsy o 0,2 až
-  0,4 mm hlubší než matice, aby do nich tryska nenarazila. Zatím jen nápad.
+  poslední vrstvě kapes, tiskárna je pak přetiskne. Matice má výšku 10 mm,
+  takže se celá podstava zesílí na asi 13 mm (dno 1 mm, kapsa 10,3 mm, strop
+  1,6 mm), šrouby podstavy se prodlouží o 4 mm (M3x16 s válcovou hlavou místo
+  M3x12) a odsávačka bude o 4 mm výš. Zatím jen nápad.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
   (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm
