@@ -421,9 +421,9 @@ filcové podložky úplně na okraj kratších stran.
 
 ## License
 
-CC BY-NC-SA 4.0 (no commercial use) for the whole project (model, STL, previews, documentation), see [LICENSE](LICENSE). The library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib) keeps its own MIT License.
+CC BY-NC-SA 4.0 (no commercial use) for the whole project (model, STL, previews, documentation), see [LICENSE](LICENSE). The library [OpenscadPrintLib](https://github.com/sourekv/OpenscadPrintLib) is a separate project under the same license.
 
-CC BY-NC-SA 4.0 (bez komerčního využití) pro celý projekt (model, STL, náhledy, dokumentace), viz [LICENSE](LICENSE). Knihovna OpenscadPrintLib má vlastní licenci MIT.
+CC BY-NC-SA 4.0 (bez komerčního využití) pro celý projekt (model, STL, náhledy, dokumentace), viz [LICENSE](LICENSE). Knihovna OpenscadPrintLib je samostatný projekt pod stejnou licencí.
 
 ## AI Disclosure
 
