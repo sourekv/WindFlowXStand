@@ -187,21 +187,28 @@ them.
 ### Possible changes
 
 - Square base with ballast: 117 x 117 mm instead of 169 x 117 mm, shortened
-  only at the front, with 6 M12 nuts DIN 934 (19 mm across flats,
-  10 mm high, about 17 g each): 4 in a row
-  along the front edge and 2 in a second row between the arm feet. The arms
-  stay as they are and both configurations keep working. Calculated margin
-  against tipping in the close-to-the-work configuration at full tilt: about
-  3.4 with 6 nuts (1.9 with the current base). Fewer nuts work too: 2 in the
-  front corners give about 1.8, without nuts it tips over (0.9). The centre of
-  gravity of the extractor is an estimate. The nuts go in during printing: a pause in Bambu
-  Studio (right-click on the layer slider, "Add pause") right after the last
-  layer of the pockets, so the printer covers them. The nut is 10 mm high, so
-  the whole base gets about 13 mm thick (1 mm floor, 10.3 mm pocket, 1.6 mm
-  top), the bolt head recesses get 4 mm deeper
-  (counterbore 7.2 mm instead of 3.2 mm), so the same bolts fit as now, and
-  the extractor sits 4 mm higher.
-  Planned for later as one more base variant; the current base stays.
+  only at the front, with 6 M12 nuts DIN 934 (19 mm across flats, 10 mm high,
+  about 17 g each): 4 in a row along the front edge and 2 in a second row
+  between the arm feet. The arms stay as they are and both configurations keep
+  working. Calculated margin against tipping in the close-to-the-work
+  configuration at full tilt: about 3.4 with 6 nuts (1.9 with the current
+  base). Fewer nuts work too: 2 in the front corners give about 1.8, without
+  nuts it tips over (0.9). The centre of gravity of the extractor is an
+  estimate. Planned for later as one more base variant; the current base
+  stays.
+  - Pockets: closed hex cavities inside the base, corners pointing to the
+    sides, 0.3 mm clearance per side (about 19.6 mm across flats), so the nut
+    drops in freely. Nothing may be pressed in by force: the half-printed base
+    could come off the bed or shift. Depth exactly the measured nut height,
+    rounded to the 0.2 mm layer, so the nut cannot stick out into the nozzle's
+    path. Base about 13 mm: 1 mm floor, 10 mm pocket, 2 mm top; the first top
+    layer lies on the nut and only bridges the 12 mm thread hole.
+  - Printing: a pause in Bambu Studio (right-click on the layer slider, "Add
+    pause") after the last layer of the pockets, while they are open upwards;
+    put a drop of silicone in each pocket against rattling, drop the nuts in
+    and resume.
+  - The bolt head recesses get 4 mm deeper (counterbore 7.2 mm instead of
+    3.2 mm), so the same bolts fit as now; the extractor sits 4 mm higher.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
   end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
@@ -400,21 +407,25 @@ zůstává stabilní.
 ### Výhled
 
 - Čtvercová podstava se zátěží: 117 x 117 mm místo 169 x 117 mm, zkrácená jen
-  vpředu, se 6 maticemi M12 DIN 934 (klíč 19 mm, výška
-  10 mm, asi 17 g kus): 4 v řadě podél předního
-  okraje a 2 ve druhé řadě mezi patkami stojen. Stojny zůstanou beze změny
-  a obě konfigurace fungují dál. Vypočtená rezerva proti převržení
-  v konfiguraci blízko práce při plném náklonu: asi 3,4 se 6 maticemi (dnešní
-  podstava 1,9). Stačí i méně: 2 matice v předních rozích dají asi 1,8, bez
-  matic se převrátí (0,9). Těžiště odsávačky je odhad. Matice se vloží během
-  tisku: pauza
-  v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add pause“) hned po
-  poslední vrstvě kapes, tiskárna je pak přetiskne. Matice má výšku 10 mm,
-  takže se celá podstava zesílí na asi 13 mm (dno 1 mm, kapsa 10,3 mm, strop
-  1,6 mm), zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové
-  7,2 mm místo 3,2 mm), takže stačí stejné šrouby jako dnes, a odsávačka bude
-  o 4 mm výš.
+  vpředu, se 6 maticemi M12 DIN 934 (klíč 19 mm, výška 10 mm, asi 17 g kus):
+  4 v řadě podél předního okraje a 2 ve druhé řadě mezi patkami stojen. Stojny
+  zůstanou beze změny a obě konfigurace fungují dál. Vypočtená rezerva proti
+  převržení v konfiguraci blízko práce při plném náklonu: asi 3,4 se
+  6 maticemi (dnešní podstava 1,9). Stačí i méně: 2 matice v předních rozích
+  dají asi 1,8, bez matic se převrátí (0,9). Těžiště odsávačky je odhad.
   Výhledově jako další varianta podstavy, dosavadní podstava zůstane.
+  - Kapsy: uzavřené šestihranné dutiny uvnitř podstavy, rohy ke stranám, vůle
+    0,3 mm na každou stranu (asi 19,6 mm přes plochy), takže matice volně
+    spadne. Nic se nesmí zatlačovat silou: rozpracovaná podstava by se mohla
+    utrhnout od podložky nebo posunout. Hloubka přesně podle změřené matice,
+    zaokrouhlená na vrstvu 0,2 mm, aby matice nevyčnívala do dráhy trysky.
+    Podstava asi 13 mm: dno 1 mm, kapsa 10 mm, strop 2 mm; první vrstva stropu
+    leží na matici a mostem překlene jen závitový otvor 12 mm.
+  - Tisk: pauza v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add
+    pause“) po poslední vrstvě kapes, kdy jsou otevřené nahoru; do každé kapsy
+    kapka silikonu proti chrastění, vložit matice a pokračovat.
+  - Zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové 7,2 mm místo
+    3,2 mm), takže stačí stejné šrouby jako dnes; odsávačka bude o 4 mm výš.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
   (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm
