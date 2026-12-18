@@ -449,4 +449,6 @@ CC BY-NC-SA 4.0 (bez komerčního využití) pro celý projekt (model, STL, náh
 
 ## AI Disclosure
 
+Model a dokumentace vznikly s pomocí Claude Code (Anthropic).
+
 Model and documentation were created with the help of Claude Code (Anthropic).
