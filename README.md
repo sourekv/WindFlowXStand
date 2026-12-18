@@ -205,7 +205,8 @@ them.
     layer lies on the nut and only bridges the 12 mm thread hole.
   - Printing: a pause in Bambu Studio (right-click on the layer slider, "Add
     pause") after the last layer of the pockets, while they are open upwards;
-    put a drop of silicone in each pocket against rattling, drop the nuts in
+    drop the nuts in, put a little glue or silicone on their sides against
+    rattling (never under the nut, it would lift it into the nozzle's path)
     and resume.
   - The bolt head recesses get 4 mm deeper (counterbore 7.2 mm instead of
     3.2 mm), so the same bolts fit as now; the extractor sits 4 mm higher.
@@ -422,8 +423,9 @@ zůstává stabilní.
     Podstava asi 13 mm: dno 1 mm, kapsa 10 mm, strop 2 mm; první vrstva stropu
     leží na matici a mostem překlene jen závitový otvor 12 mm.
   - Tisk: pauza v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add
-    pause“) po poslední vrstvě kapes, kdy jsou otevřené nahoru; do každé kapsy
-    kapka silikonu proti chrastění, vložit matice a pokračovat.
+    pause“) po poslední vrstvě kapes, kdy jsou otevřené nahoru; vložit matice, proti chrastění
+    trochu lepidla nebo silikonu na jejich boky (nikdy pod matici, nadzvedla
+    by ji do dráhy trysky) a pokračovat.
   - Zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové 7,2 mm místo
     3,2 mm), takže stačí stejné šrouby jako dnes; odsávačka bude o 4 mm výš.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
