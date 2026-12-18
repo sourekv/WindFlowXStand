@@ -187,7 +187,8 @@ them.
 ### Possible changes
 
 - Square base with ballast: 117 x 117 mm instead of 169 x 117 mm, shortened
-  only at the front, with 6 standard M12 nuts (about 17 g each): 4 in a row
+  only at the front, with 6 M12 nuts DIN 934 (19 mm across flats,
+  10 mm high, about 17 g each): 4 in a row
   along the front edge and 2 in a second row between the arm feet. The arms
   stay as they are and both configurations keep working. Calculated margin
   against tipping in the close-to-the-work configuration at full tilt: about
@@ -399,7 +400,8 @@ zůstává stabilní.
 ### Výhled
 
 - Čtvercová podstava se zátěží: 117 x 117 mm místo 169 x 117 mm, zkrácená jen
-  vpředu, se 6 běžnými maticemi M12 (asi 17 g kus): 4 v řadě podél předního
+  vpředu, se 6 maticemi M12 DIN 934 (klíč 19 mm, výška
+  10 mm, asi 17 g kus): 4 v řadě podél předního
   okraje a 2 ve druhé řadě mezi patkami stojen. Stojny zůstanou beze změny
   a obě konfigurace fungují dál. Vypočtená rezerva proti převržení
   v konfiguraci blízko práce při plném náklonu: asi 3,4 se 6 maticemi (dnešní
