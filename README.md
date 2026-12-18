@@ -205,9 +205,10 @@ them.
     layer lies on the nut and only bridges the 12 mm thread hole.
   - Printing: a pause in Bambu Studio (right-click on the layer slider, "Add
     pause") after the last layer of the pockets, while they are open upwards;
-    drop the nuts in, put a little glue or silicone on their sides against
-    rattling (never under the nut, it would lift it into the nozzle's path)
-    and resume.
+    drop the nuts in, put a drop of hot glue (or another glue) into each
+    nut's thread hole against rattling and resume. The nuts stay closed inside
+    the base. The glue must not get under the nut (it would lift it) nor
+    above its top face (both would be in the nozzle's path).
   - The bolt head recesses get 4 mm deeper (counterbore 7.2 mm instead of
     3.2 mm), so the same bolts fit as now; the extractor sits 4 mm higher.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
@@ -424,8 +425,10 @@ zůstává stabilní.
     leží na matici a mostem překlene jen závitový otvor 12 mm.
   - Tisk: pauza v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add
     pause“) po poslední vrstvě kapes, kdy jsou otevřené nahoru; vložit matice, proti chrastění
-    trochu lepidla nebo silikonu na jejich boky (nikdy pod matici, nadzvedla
-    by ji do dráhy trysky) a pokračovat.
+    kápnout tavné (nebo jiné) lepidlo do závitového otvoru každé matice a
+    pokračovat. Matice zůstanou uzavřené uvnitř podstavy. Lepidlo nesmí pod
+    matici (nadzvedlo by ji) ani nad její horní plochu (obojí by bylo v dráze
+    trysky).
   - Zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové 7,2 mm místo
     3,2 mm), takže stačí stejné šrouby jako dnes; odsávačka bude o 4 mm výš.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
