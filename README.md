@@ -43,12 +43,14 @@ drilling. Silver or aluminium-grey matte filament matches the extractor.
 | 4 | square nut M3 (DIN 562) | pockets in the arm feet |
 | 2 | low square nut M4 (DIN 562) | bosses of the sleeve |
 | 2 | knurled thumb screw M4 x 16 (included with the extractor) | through the arms into the sleeve, tilt pivot |
+| 9 | nut M10 DIN 934 (only for the square base) | closed inside the base during a print pause |
 | 4 | thin stick-on felt pad, about 10 mm (optional) | under the base, flush with the short edges |
 
 ### Base variants
 
 The arms are bolted to the base from below with M3 bolts; the base comes in
-three variants for two kinds of bolt head (`head_type`). The bolt has to pass
+three variants for two kinds of bolt head (`head_type`), and a shorter square one
+with ballast (`base_shape`). The bolt has to pass
 the nut in the arm foot by at least 1 mm and must not reach the end of the
 10 mm hole in the arm.
 
@@ -56,6 +58,7 @@ the nut in the arm foot by at least 1 mm and must not reach the end of the
 |---|---|---|---|---|
 | socket head (default): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 too short) | counterbore 6.4 mm, 3.2 mm deep | two bridge layers in the model above the head bore (`layer_h` = slicer layer height) |
 | socket head, slicer bridges: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | the same, plain | Bambu Studio / OrcaSlicer with "Bridge counterbore holes" on (`bridge_in_model = false`) |
+| square with ballast: `base_square.stl` | M3x12, ISO 4762 | M3x14 | counterbore 6.4 mm, 5.2 mm deep | bridges as in the default; pause for the nuts, see below |
 | countersunk: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | only M3x16 (M3x14 too short, M3x18 too long) | 90° countersink | 45° overhang, prints as it is |
 
 Bridges over the counterbores: the bolt head bore is wider than the bolt
@@ -79,6 +82,27 @@ command line):
 add `-D bridge_in_model=false` for the slicer bridge variant (socket head
 only), and `-D layer_h=0.16` for another layer height. In Windows PowerShell
 5.1 write the quotes as `'part=\"base\"'`.
+
+#### Square base with ballast
+
+`base_square.stl` (`base_shape = "square"`) is a shorter base, 117 x 117 mm
+instead of 169 x 117 mm, 11 mm thick, with 9 nuts M10 DIN 934 closed inside:
+rows of 4, 3 and 2 from the front edge, about 104 g. Arms, sleeve and bolts
+(M3x12) are the same; the bolt recesses are 5.2 mm deep and the extractor
+sits 2 mm higher. Calculated margin against tipping in the close-to-the-work
+configuration at full tilt: about 3.3 (1.9 with the standard base). Without
+the nuts it tips over. Not printed yet; the pocket was tested on
+`nut_test.stl` (one pocket): the nut stays inside and rattles a little.
+Preview at the pause: `output/preview_base_square.png`.
+
+1. Measure all nuts. The pockets are made for nuts up to 7.92 mm high and
+   16.85 mm across flats (`ballast_h`, `ballast_af`); no nut may be higher
+   than the pocket, 8.0 mm, or the nozzle hits it.
+2. Slice with 0.2 mm layers (the first one too) and put a pause on layer 46
+   (Bambu Studio: right-click on the layer slider, "Add pause", slice again).
+   The printer stops before that layer, with the pockets still open.
+3. At the pause drop the nuts in, without force and flat on the floor. No
+   nut may stick out above the plastic. Resume.
 
 ### Print settings (Bambu Studio, PETG)
 
@@ -153,6 +177,7 @@ the foot centre, so each arm fits its socket either way round.
   bridged_hole, nut_pockets): clone it next to this
   project (`..\OpenscadPrintLib`) and add the folder that holds it to `OPENSCADPATH`
   (see its README).
+- `nut_test.scad` – test plate with one nut pocket for the square base.
 - `render.ps1` – renders the STLs and preview images into `output/`.
 
 ### Status
@@ -186,31 +211,6 @@ them.
 
 ### Possible changes
 
-- Square base with ballast: 117 x 117 mm instead of 169 x 117 mm, shortened
-  only at the front, with 6 M12 nuts DIN 934 (19 mm across flats, 10 mm high,
-  about 17 g each): 4 in a row along the front edge and 2 in a second row
-  between the arm feet. The arms stay as they are and both configurations keep
-  working. Calculated margin against tipping in the close-to-the-work
-  configuration at full tilt: about 3.4 with 6 nuts (1.9 with the current
-  base). Fewer nuts work too: 2 in the front corners give about 1.8, without
-  nuts it tips over (0.9). The centre of gravity of the extractor is an
-  estimate. Planned for later as one more base variant; the current base
-  stays.
-  - Pockets: closed hex cavities inside the base, corners pointing to the
-    sides, 0.3 mm clearance per side (about 19.6 mm across flats), so the nut
-    drops in freely. Nothing may be pressed in by force: the half-printed base
-    could come off the bed or shift. Depth exactly the measured nut height,
-    rounded to the 0.2 mm layer, so the nut cannot stick out into the nozzle's
-    path. Base about 13 mm: 1 mm floor, 10 mm pocket, 2 mm top; the first top
-    layer lies on the nut and only bridges the 12 mm thread hole.
-  - Printing: a pause in Bambu Studio (right-click on the layer slider, "Add
-    pause") after the last layer of the pockets, while they are open upwards;
-    drop the nuts in, put a drop of hot glue (or another glue) into each
-    nut's thread hole against rattling and resume. The nuts stay closed inside
-    the base. The glue must not get under the nut (it would lift it) nor
-    above its top face (both would be in the nozzle's path).
-  - The bolt head recesses get 4 mm deeper (counterbore 7.2 mm instead of
-    3.2 mm), so the same bolts fit as now; the extractor sits 4 mm higher.
 - Alternative sleeve (not made): the exhaust end of the extractor is slanted
   at the top, so the sleeve sticks out past it there. Cut a wedge off the back
   end at the top (5.72 mm deep at the top edge, ending 19.08 mm below it; the
@@ -269,12 +269,14 @@ K odsávačce ladí stříbrný nebo hliníkově šedý matný filament.
 | 4 | čtvercová matice M3 (DIN 562) | kapsy v patách stojen |
 | 2 | nízká čtvercová matice M4 (DIN 562) | nálitky objímky |
 | 2 | rýhovaný šroub M4 x 16 (přiložený k odsávačce) | přes stojny do objímky, osa náklonu |
+| 9 | matice M10 DIN 934 (jen pro čtvercovou podstavu) | uzavřené v podstavě během pauzy v tisku |
 | 4 | tenká samolepicí filcová podložka, asi 10 mm (nepovinné) | pod podstavu, zarovnané s okrajem kratších stran |
 
 ### Varianty podstavy
 
 Stojny se k podstavě přišroubují zespodu šrouby M3; podstava je ve třech
-variantách pro dva druhy hlavy šroubu (`head_type`). Šroub musí projít maticí
+variantách pro dva druhy hlavy šroubu (`head_type`) a navíc v kratší čtvercové
+se zátěží (`base_shape`). Šroub musí projít maticí
 v patě stojny aspoň o 1 mm a nesmí dosáhnout na konec 10 mm hluboké díry ve
 stojně.
 
@@ -282,6 +284,7 @@ stojně.
 |---|---|---|---|---|
 | válcová hlava (výchozí): `base_socket.stl`, `print_all_socket.stl` | M3x12, ISO 4762 | M3x14 (M3x10 není dost dlouhý) | válcové 6,4 mm, hloubka 3,2 mm | dvě vrstvy mostů v modelu nad otvorem pro hlavu (`layer_h` = výška vrstvy ve sliceru) |
 | válcová hlava, mosty ze sliceru: `base_socket_slicer_bridge.stl`, `print_all_socket_slicer_bridge.stl` | M3x12, ISO 4762 | M3x14 | totéž, obyčejné | Bambu Studio / OrcaSlicer se zapnutou volbou „Bridge counterbore holes“ (`bridge_in_model = false`) |
+| čtvercová se zátěží: `base_square.stl` | M3x12, ISO 4762 | M3x14 | válcové 6,4 mm, hloubka 5,2 mm | mosty jako u výchozí; pauza na vložení matic, viz níže |
 | zapuštěná hlava: `base_countersunk.stl`, `print_all_countersunk.stl` | M3x16, ISO 10642 | jen M3x16 (M3x14 není dost dlouhý, M3x18 je moc dlouhý) | kuželové 90° | převis 45°, tiskne se tak, jak je |
 
 Mosty nad zahloubeními: otvor pro hlavu šroubu je širší než otvor pro šroub,
@@ -305,6 +308,27 @@ příkazová řádka):
 pro variantu s mosty ze sliceru přidat `-D bridge_in_model=false` (jen
 válcová hlava) a pro jinou výšku vrstvy `-D layer_h=0.16`. Ve Windows
 PowerShellu 5.1 psát uvozovky jako `'part=\"base\"'`.
+
+#### Čtvercová podstava se zátěží
+
+`base_square.stl` (`base_shape = "square"`) je kratší podstava, 117 x 117 mm
+místo 169 x 117 mm, silná 11 mm, s 9 maticemi M10 DIN 934 uzavřenými uvnitř:
+řady po 4, 3 a 2 od předního okraje, asi 104 g. Stojny, objímka i šrouby
+(M3x12) jsou stejné; zahloubení pro hlavy je hluboké 5,2 mm a odsávačka je
+o 2 mm výš. Vypočtená rezerva proti převržení v konfiguraci blízko práce při
+plném náklonu: asi 3,3 (standardní podstava 1,9). Bez matic se převrátí.
+Zatím nevytištěná; kapsa je vyzkoušená na `nut_test.stl` (jedna kapsa):
+matice zůstane uvnitř a trochu chrastí. Náhled ve chvíli pauzy:
+`output/preview_base_square.png`.
+
+1. Změřte všechny matice. Kapsy jsou na matice vysoké nejvýš 7,92 mm a široké
+   16,85 mm přes plošky (`ballast_h`, `ballast_af`); žádná matice nesmí být
+   vyšší než kapsa, 8,0 mm, jinak do ní narazí tryska.
+2. Slicujte s vrstvou 0,2 mm (i první) a na vrstvu 46 dejte pauzu (Bambu
+   Studio: pravým tlačítkem na posuvník vrstev, „Add pause“, znovu slicovat).
+   Tiskárna zastaví před touto vrstvou, kapsy jsou ještě otevřené.
+3. Při pauze vložte matice, bez tlačení a rovně na dno. Žádná nesmí vyčnívat
+   nad plast. Pokračujte v tisku.
 
 ### Nastavení tisku (Bambu Studio, PETG)
 
@@ -376,6 +400,7 @@ středu patky, takže stojna sedí v lůžku v obou směrech.
   bridged_hole, nut_pockets): naklonujte ji vedle
   tohoto projektu (`..\OpenscadPrintLib`) a složku, ve které leží, přidejte do
   `OPENSCADPATH` (viz její README).
+- `nut_test.scad` – zkušební destička s jednou kapsou na matici pro čtvercovou podstavu.
 - `render.ps1` – vytvoří STL a náhledy do `output/`.
 
 ### Stav
@@ -408,29 +433,6 @@ zůstává stabilní.
 
 ### Výhled
 
-- Čtvercová podstava se zátěží: 117 x 117 mm místo 169 x 117 mm, zkrácená jen
-  vpředu, se 6 maticemi M12 DIN 934 (klíč 19 mm, výška 10 mm, asi 17 g kus):
-  4 v řadě podél předního okraje a 2 ve druhé řadě mezi patkami stojen. Stojny
-  zůstanou beze změny a obě konfigurace fungují dál. Vypočtená rezerva proti
-  převržení v konfiguraci blízko práce při plném náklonu: asi 3,4 se
-  6 maticemi (dnešní podstava 1,9). Stačí i méně: 2 matice v předních rozích
-  dají asi 1,8, bez matic se převrátí (0,9). Těžiště odsávačky je odhad.
-  Výhledově jako další varianta podstavy, dosavadní podstava zůstane.
-  - Kapsy: uzavřené šestihranné dutiny uvnitř podstavy, rohy ke stranám, vůle
-    0,3 mm na každou stranu (asi 19,6 mm přes plochy), takže matice volně
-    spadne. Nic se nesmí zatlačovat silou: rozpracovaná podstava by se mohla
-    utrhnout od podložky nebo posunout. Hloubka přesně podle změřené matice,
-    zaokrouhlená na vrstvu 0,2 mm, aby matice nevyčnívala do dráhy trysky.
-    Podstava asi 13 mm: dno 1 mm, kapsa 10 mm, strop 2 mm; první vrstva stropu
-    leží na matici a mostem překlene jen závitový otvor 12 mm.
-  - Tisk: pauza v Bambu Studiu (pravým tlačítkem na posuvník vrstev, „Add
-    pause“) po poslední vrstvě kapes, kdy jsou otevřené nahoru; vložit matice, proti chrastění
-    kápnout tavné (nebo jiné) lepidlo do závitového otvoru každé matice a
-    pokračovat. Matice zůstanou uzavřené uvnitř podstavy. Lepidlo nesmí pod
-    matici (nadzvedlo by ji) ani nad její horní plochu (obojí by bylo v dráze
-    trysky).
-  - Zahloubení pro hlavy šroubů bude o 4 mm hlubší (válcové 7,2 mm místo
-    3,2 mm), takže stačí stejné šrouby jako dnes; odsávačka bude o 4 mm výš.
 - Alternativní objímka (neprovedeno): zadní plocha odsávačky je nahoře
   šikmá, objímka ji tam přesahuje. U zadního konce nahoře odříznout klín
   (5,72 mm hluboký u horní hrany, končí 19,08 mm pod ní; výstupky ve 21,4 mm

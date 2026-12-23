@@ -24,6 +24,10 @@ foreach ($h in "socket", "countersunk") {
     Invoke-Scad @("-o", (Join-Path $out "base_$h.stl"), "-D", 'part="base"', "-D", "head_type=`"$h`"", $src)
     Invoke-Scad @("-o", (Join-Path $out "print_all_$h.stl"), "-D", 'part="print_all"', "-D", "head_type=`"$h`"", $src)
 }
+# square base with pockets for M10 ballast nuts, and the test plate with one pocket
+Invoke-Scad @("-o", (Join-Path $out "base_square.stl"), "-D", 'part="base"', "-D", 'base_shape="square"', $src)
+Invoke-Scad @("-o", (Join-Path $out "nut_test.stl"), (Join-Path $PSScriptRoot "nut_test.scad"))
+Invoke-Scad (@("-o", (Join-Path $out "preview_base_square.png"), "-D", 'part="base_open"', "-D", 'base_shape="square"', "--render") + $img + @("--camera=0,0,0,35,0,60,0", $src))
 # plain counterbores for slicers that bridge them ("Bridge counterbore holes" in OrcaSlicer / Bambu Studio)
 Invoke-Scad @("-o", (Join-Path $out "base_socket_slicer_bridge.stl"), "-D", 'part="base"', "-D", 'head_type="socket"', "-D", "bridge_in_model=false", $src)
 Invoke-Scad @("-o", (Join-Path $out "print_all_socket_slicer_bridge.stl"), "-D", 'part="print_all"', "-D", 'head_type="socket"', "-D", "bridge_in_model=false", $src)

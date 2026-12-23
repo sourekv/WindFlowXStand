@@ -130,6 +130,9 @@ socket_d   = 1;        // arms sit in 1 mm deep sockets in the base
 socket_gap = 0.25;     // clearance around the foot in the socket
 
 // ---------- base ----------
+// standard = 169 x 117 mm without ballast, square = 117 x 117 mm with M10 nuts
+// closed inside (dropped in during a print pause); arms and bolts are the same
+base_shape = "standard"; // [standard, square]
 base_t     = 9;
 base_back  = 74;       // behind the pivot
 base_front = 95;       // in front of the pivot (centre of gravity is ~55 mm ahead)
@@ -139,6 +142,16 @@ grooves    = 4;        // grille-like grooves at the back of the base (0 = none)
 groove_w   = 2;
 groove_p   = 4.5;      // groove pitch
 groove_d   = 1;
+
+// ---------- ballast of the square base: nuts M10 DIN 934 ----------
+ballast_af  = 16.85;   // MEASURED: largest width across flats
+ballast_h   = 7.92;    // MEASURED: largest nut height
+ballast_gap = 0.3;     // clearance per side, the nuts must drop in freely
+ballast_floor = 1;     // below the nuts
+ballast_top = 2;       // above the nuts
+ballast_wall = 2;      // between the pockets
+ballast_edge = 2.5;    // front row to the front edge
+ballast_rows = [4, 3, 2]; // nuts per row, from the front edge
 
 /* [Hidden] */
 $fn = 64;
@@ -166,7 +179,19 @@ echo(str("thumb screw tip stops ", tip_gap, " mm before the extractor face"));
 assert(tip_gap >= 0.3, "sleeve: the thumb screw would press on the extractor, make boss_t thicker");
 outer    = inner + 2*arm_t;
 base_w   = outer + 2*base_margin;
-base_top = -pivot_h + base_t;
+// values of the chosen base; the square one is thicker: the pivot rises and the
+// bolt head recesses get deeper by the same amount, so arms and bolts stay the same
+square   = base_shape == "square";
+pocket_af = ballast_af + 2*ballast_gap;
+pocket_h = ceil(ballast_h / layer_h - 0.001) * layer_h;   // rounded up, a nut must never stick out
+b_t      = square ? ballast_floor + pocket_h + ballast_top : base_t;
+b_front  = square ? base_w - base_back : base_front;
+p_h      = pivot_h + b_t - base_t;
+b_cb_h   = cb_h + b_t - base_t;
+b_cs_sink = cs_sink + b_t - base_t;
+if (square) echo(str("square base: ", b_t, " mm thick, pause before layer ",
+                     round((ballast_floor + pocket_h) / layer_h) + 1, " (after z = ", ballast_floor + pocket_h, " mm)"));
+base_top = -p_h + b_t;
 arm_bot  = base_top - socket_d;                  // bottom of the arm feet
 foot_y0  = inner/2 - foot_flange;                // right arm foot spans y = foot_y0 .. inner/2 + arm_t
 bolt_y   = (foot_y0 + inner/2 + arm_t) / 2;      // bolts in the middle of the foot
@@ -243,37 +268,46 @@ module arm(s) { if (s > 0) arm_r(); else mirror([0, 1, 0]) arm_r(); }
 
 // ---------- base ----------
 module base_2d(inset = 0) {
-    offset(delta = -inset) translate([-base_back, -base_w/2]) chamfered_rect([base_back + base_front, base_w], base_cut);
+    offset(delta = -inset) translate([-base_back, -base_w/2]) chamfered_rect([base_back + b_front, base_w], base_cut);
+}
+
+// closed hex pockets for the ballast nuts, corners toward the sides, rows from the front edge
+module ballast_pockets() {
+    for (r = [0 : len(ballast_rows) - 1], i = [0 : ballast_rows[r] - 1])
+        translate([b_front - ballast_edge - pocket_af/2 - r*(pocket_af + ballast_wall),
+                   (i - (ballast_rows[r] - 1)/2) * (pocket_af/cos(30) + ballast_wall), ballast_floor])
+            cylinder(d = pocket_af/cos(30), h = pocket_h, $fn = 6);
 }
 
 module base() {
-    translate([0, 0, -pivot_h]) difference() {
-        chamfered_extrude(base_t, ch * 1.5, 0.6) base_2d();
+    translate([0, 0, -p_h]) difference() {
+        chamfered_extrude(b_t, ch * 1.5, 0.6) base_2d();
+        if (square) ballast_pockets();
         // grille-like grooves across the back, between the arm feet
         if (grooves > 0)
             for (i = [0:grooves-1])
-                translate([-base_back + 9 + i*groove_p, -(foot_y0 - 3), base_t - groove_d])
+                translate([-base_back + 9 + i*groove_p, -(foot_y0 - 3), b_t - groove_d])
                     cube([groove_w, 2*(foot_y0 - 3), groove_d + 1]);
         for (s = [-1, 1]) mirror([0, s < 0 ? 1 : 0, 0]) {
             // socket for the arm foot
-            translate([foot_back - socket_gap, foot_y0 - socket_gap, base_t - socket_d])
+            translate([foot_back - socket_gap, foot_y0 - socket_gap, b_t - socket_d])
                 cube([foot_front - foot_back + 2*socket_gap, inner/2 + arm_t - foot_y0 + 2*socket_gap, socket_d + 1]);
             // bolt holes with counterbores from below
             for (x = bolt_x) translate([x, bolt_y, -1]) {
                 if (head_type == "countersunk") {
                     // 90-degree countersink on the bed side (45-degree overhang)
                     cylinder(d = cs_d, h = 1);
-                    translate([0, 0, 1]) countersink_bed(cs_d, m3_d, base_t + 1, cs_sink);
+                    translate([0, 0, 1]) countersink_bed(cs_d, m3_d, b_t + 1, b_cs_sink);
                 } else {
                     // counterbore from the bed side: bridge layers instead of supports
                     cylinder(d = cb_d, h = 1);
                     if (bridge_in_model)
                         translate([0, 0, 1 - eps])
-                            bridged_counterbore(m3_d, cb_d, cb_h, base_t + 1, layer_h, rot = 90);
+                            bridged_counterbore(m3_d, cb_d, b_cb_h, b_t + 1, layer_h, rot = 90);
                     else {
                         // plain counterbore: the slicer adds the bridges
-                        cylinder(d = cb_d, h = cb_h + 1);
-                        cylinder(d = m3_d, h = base_t + 2);
+                        cylinder(d = cb_d, h = b_cb_h + 1);
+                        cylinder(d = m3_d, h = b_t + 2);
                     }
                 }
             }
@@ -285,11 +319,11 @@ module base() {
 module hardware() {
     color("dimgray") for (s = [-1, 1]) mirror([0, s < 0 ? 1 : 0, 0]) for (x = bolt_x) {
         if (head_type == "countersunk") {
-            translate([x, bolt_y, -pivot_h + cs_sink]) cylinder(d1 = 6, d2 = 3, h = 1.5);
-            translate([x, bolt_y, -pivot_h + cs_sink]) cylinder(d = 3, h = 16);
+            translate([x, bolt_y, -p_h + b_cs_sink]) cylinder(d1 = 6, d2 = 3, h = 1.5);
+            translate([x, bolt_y, -p_h + b_cs_sink]) cylinder(d = 3, h = 16);
         } else {
-            translate([x, bolt_y, -pivot_h + cb_h - 3]) cylinder(d = 5.5, h = 3);
-            translate([x, bolt_y, -pivot_h + cb_h]) cylinder(d = 3, h = 12);
+            translate([x, bolt_y, -p_h + b_cb_h - 3]) cylinder(d = 5.5, h = 3);
+            translate([x, bolt_y, -p_h + b_cb_h]) cylinder(d = 3, h = 12);
         }
         translate([x - 2.75, bolt_y - 2.75, arm_bot + nut_z - 0.9]) cube([5.5, 5.5, 1.8]);
     }
@@ -447,21 +481,27 @@ if (part == "usbcheck") {
     // all printed parts in print orientation: base, both arms side by side next to it
     arm_l = tip_w/2 - arm_bot;                       // laid arm length (foot to tip)
     y0 = base_w/2 + 6;
-    translate([0, 0, pivot_h]) base();
+    translate([0, 0, p_h]) base();
     translate([0, y0, 0]) arm_print();               // right arm, foot toward the base
     translate([(tip_w/2 - foot_back) + 6, y0 + arm_l, 0])
         mirror([0, 1, 0]) arm_print();               // left arm, foot away from the base
     // sleeve standing next to the base, in front of it
     sl_x = body_w + 2*(sl_fit + sl_wall);            // sleeve size along X when printed
-    translate([base_front + 6 + sl_x/2, 0, 0]) sleeve_print();
-    echo(str("print_all footprint: ", base_back + base_front + 6 + sl_x, " x ",
+    translate([b_front + 6 + sl_x/2, 0, 0]) sleeve_print();
+    echo(str("print_all footprint: ", base_back + b_front + 6 + sl_x, " x ",
              round(base_w + 6 + arm_l), " mm"));
 } else if (part == "base_flipped") {
     // base seen from below (preview of the counterbores)
-    rotate([180, 0, 0]) translate([0, 0, pivot_h]) base();
+    rotate([180, 0, 0]) translate([0, 0, p_h]) base();
+} else if (part == "base_open") {
+    // preview only: base at the print pause, pockets open upwards
+    intersection() {
+        translate([0, 0, p_h]) base();
+        translate([-500, -500, -1]) cube([1000, 1000, 1 + ballast_floor + pocket_h - eps]);
+    }
 } else if (part == "base") {
     // base on the bed; counterbores from below bridge over cleanly
-    translate([0, 0, pivot_h]) base();
+    translate([0, 0, p_h]) base();
 } else if (part == "arm_right") {
     arm_print();
 } else if (part == "arm_left") {
