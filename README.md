@@ -91,8 +91,9 @@ rows of 4, 3 and 2 from the front edge, about 104 g. Arms, sleeve and bolts
 (M3x12) are the same; the bolt recesses are 5.2 mm deep and the extractor
 sits 2 mm higher. Calculated margin against tipping in the close-to-the-work
 configuration at full tilt: about 3.3 (1.9 with the standard base). Without
-the nuts it tips over. Not printed yet; the pocket was tested on
-`nut_test.stl` (one pocket): the nut stays inside and rattles a little.
+the nuts it tips over. Printed and tested with all 9 nuts: it stands firmly
+in the close-to-the-work configuration at full tilt. `nut_test.stl` is a
+small test plate with one pocket; the nut stays inside and rattles a little.
 Preview at the pause: `output/preview_base_square.png`.
 
 1. Measure all nuts. The pockets are made for nuts up to 7.92 mm high and
@@ -317,8 +318,9 @@ místo 169 x 117 mm, silná 11 mm, s 9 maticemi M10 DIN 934 uzavřenými uvnitř
 (M3x12) jsou stejné; zahloubení pro hlavy je hluboké 5,2 mm a odsávačka je
 o 2 mm výš. Vypočtená rezerva proti převržení v konfiguraci blízko práce při
 plném náklonu: asi 3,3 (standardní podstava 1,9). Bez matic se převrátí.
-Zatím nevytištěná; kapsa je vyzkoušená na `nut_test.stl` (jedna kapsa):
-matice zůstane uvnitř a trochu chrastí. Náhled ve chvíli pauzy:
+Vytištěná a vyzkoušená se všemi 9 maticemi: v konfiguraci blízko práce při
+plném náklonu stojí pevně. `nut_test.stl` je malá zkušební destička s jednou
+kapsou; matice zůstane uvnitř a trochu chrastí. Náhled ve chvíli pauzy:
 `output/preview_base_square.png`.
 
 1. Změřte všechny matice. Kapsy jsou na matice vysoké nejvýš 7,92 mm a široké
